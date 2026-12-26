@@ -1,0 +1,3341 @@
+openapi: 3.1.0
+
+info:
+  title: СпецЛегион API
+  version: 0.1.0
+  description: |
+    Контракт бэкенда интернет-магазина спецодежды «СпецЛегион».
+
+    Пока настоящего бэкенда нет, эта спека — единственный источник правды:
+      * из неё генерятся TypeScript-типы (`npm run api:types`);
+      * из её `example` мок-сервер Prism отдаёт ответы (`npm run api:mock`).
+
+    Поэтому примеры содержат реальные данные из макета, а не заглушки:
+    добавляя новый блок на страницу, сначала расширяем спеку, потом вёрстку.
+
+servers:
+  - url: http://localhost:4010
+    description: Prism mock
+  - url: /api/v1
+    description: Реальный бэкенд (когда появится)
+
+tags:
+  - name: catalog
+    description: Категории, товары, поиск
+  - name: content
+    description: Промо-блоки, отзывы, контакты
+  - name: user
+    description: Избранное, закладки, корзина
+  - name: checkout
+    description: Пункты выдачи, способы доставки и оплаты, создание заказа
+  - name: account
+    description: Профиль, заказы, покупки, отзывы пользователя
+
+paths:
+  /categories:
+    get:
+      tags: [catalog]
+      operationId: getCategories
+      summary: Дерево категорий для главной и меню каталога
+      responses:
+        "200":
+          description: Список категорий верхнего уровня с подкатегориями
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoryList"
+              example:
+                items:
+                  - id: 1
+                    slug: spetsodezhda
+                    title: Спецодежда
+                    icon: cat-01-spetsodezhda
+                    productCount: 1284
+                    subcategories:
+                      - { slug: zimnyaya, title: зимняя }
+                      - { slug: letnyaya, title: летняя }
+                      - { slug: zashchitnaya, title: защитная }
+                      - { slug: dlya-rybalki, title: для рыбалки }
+                      - { slug: dlya-ohrannyh-struktur, title: для охранных структур }
+                      - { slug: ohoty, title: охоты }
+                      - { slug: turizma, title: туризма }
+                      - { slug: dlya-mediciny, title: для медицины }
+                      - { slug: dlya-sfery-uslug, title: для сферы услуг }
+                      - { slug: golovnye-ubory, title: головные уборы }
+                  - id: 2
+                    slug: spetsobuv
+                    title: Спецобувь
+                    icon: cat-02-spetsobuv
+                    productCount: 496
+                    subcategories:
+                      - { slug: zima-leto, title: зима/лето }
+                      - { slug: vlagozashchitnaya, title: влагозащитная }
+                      - { slug: dlya-ohrannyh-struktur, title: для охранных структур }
+                      - { slug: medicinskaya, title: медицинская }
+                      - { slug: teplostoykaya, title: теплостойкая }
+                      - { slug: esd, title: ESD }
+                  - id: 3
+                    slug: sredstva-zashchity
+                    title: Средства защиты
+                    icon: cat-03-sredstva-zashchity
+                    productCount: 731
+                    subcategories:
+                      - { slug: zashchita-golovy, title: защита головы }
+                      - { slug: organov-sluha, title: органов слуха }
+                      - { slug: lica-i-organov-zreniya, title: лица и органов зрения }
+                      - {
+                          slug: prochie-sredstva-zashchity,
+                          title: прочие средства защиты,
+                        }
+                  - id: 4
+                    slug: zashchita-ruk
+                    title: Защита рук
+                    icon: cat-04-zashchita-ruk
+                    productCount: 358
+                    subcategories:
+                      - { slug: perchatki-odnorazovye, title: перчатки одноразовые }
+                      - {
+                          slug: mehanicheskih-vozdeystviy,
+                          title: с защитой от механических воздействий,
+                        }
+                      - { slug: povyshennyh-temperatur, title: повышенных температур }
+                      - { slug: himicheskih-vozdeystviy, title: химических воздействий }
+                      - { slug: prochnaya-zashchita, title: прочная защита }
+                  - id: 5
+                    slug: pozharnoe-oborudovanie
+                    title: Пожарное оборудование
+                    icon: cat-05-pozharnoe-oborudovanie
+                    productCount: 274
+                    subcategories:
+                      - { slug: ognetushiteli, title: огнетушители }
+                      - { slug: pozharnye-rukava, title: пожарные рукава }
+                      - {
+                          slug: ohranno-pozharnaya-signalizaciya,
+                          title: средства охранно-пожарной сигнализации,
+                        }
+                      - { slug: shkafy, title: шкафы }
+                      - { slug: shchity, title: щиты }
+                      - { slug: yashchiki-dlya-peska, title: ящики для песка }
+                      - { slug: prochee-oborudovanie, title: прочее оборудование }
+                  - id: 6
+                    slug: hoztovary
+                    title: Хозтовары, инвентарь, мебель
+                    icon: cat-06-hoztovary
+                    productCount: 612
+                    subcategories:
+                      - { slug: bytovaya-himiya, title: бытовая химия }
+                      - { slug: upakovochnye-materialy, title: упаковочные материалы }
+                      - {
+                          slug: rashodnye-materialy-dlya-instrumenta,
+                          title: расходные материалы для инструмента,
+                        }
+                      - { slug: hozinventar, title: хозинвентарь }
+                      - { slug: prochee, title: прочее }
+                  - id: 7
+                    slug: instrumenty
+                    title: Инструменты для работы
+                    icon: cat-07-instrumenty
+                    productCount: 443
+                    subcategories:
+                      - { slug: shurupoverty, title: шуруповерты }
+                      - { slug: pily, title: пилы }
+                      - { slug: kompressory, title: компрессоры }
+                      - { slug: perforatory, title: перфораторы }
+                      - { slug: drugie-instrumenty, title: другие инструменты }
+                  - id: 8
+                    slug: stroymaterialy
+                    title: Стройматериалы
+                    icon: cat-08-stroymaterialy
+                    productCount: 389
+                    subcategories:
+                      - { slug: zhbi-izdeliya, title: ЖБИ изделия }
+                      - { slug: kamen, title: камень }
+                      - { slug: truby, title: трубы }
+                      - { slug: osveshchenie, title: освещение }
+                      - { slug: drugie-materialy, title: другие материалы }
+                  - id: 9
+                    slug: zapchasti
+                    title: Большой ассортимент запчастей для спецтехники
+                    icon: cat-09-zapchasti
+                    productCount: 1520
+                    subcategories: []
+                  - id: 10
+                    slug: ohrana-truda
+                    title: Продукция для охраны труда
+                    icon: cat-10-ohrana-truda
+                    productCount: 208
+                    subcategories: []
+                  - id: 11
+                    slug: oborudovanie
+                    title: Оборудование для производств
+                    icon: cat-11-oborudovanie
+                    productCount: 167
+                    subcategories: []
+                  - id: 12
+                    slug: blagoustroystvo
+                    title: Благоустройство территории
+                    icon: cat-12-blagoustroystvo
+                    productCount: 143
+                    subcategories: []
+
+  /promo-slides:
+    get:
+      tags: [content]
+      operationId: getPromoSlides
+      summary: Слайды рекламного слайдера под hero
+      responses:
+        "200":
+          description: Слайды в порядке показа
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PromoSlideList"
+              example:
+                items:
+                  - id: 1
+                    title: Костюм зимний Фаворит-1 (тк.Смесовая,210) брюки, т.серый/св.серый
+                    image: /mock/promo/kostyum-zimniy-favorit.png
+                    href: /product/kostyum-zimniy-favorit-1
+                  - id: 2
+                    title: Лучшие цены на средства индивидуальной защиты
+                    image: /mock/promo/siz.png
+                    href: /catalog/sredstva-zashchity
+                  - id: 3
+                    title: Мужской бомбер
+                    image: /mock/promo/bomber.png
+                    href: /product/muzhskoy-bomber
+                  - id: 4
+                    title: Перчатки с защитой от механических воздействий
+                    image: /mock/promo/siz.png
+                    href: /catalog/zashchita-ruk/mehanicheskih-vozdeystviy
+                  - id: 5
+                    title: Огнетушители в наличии на складе
+                    image: /mock/promo/kostyum-zimniy-favorit.png
+                    href: /catalog/pozharnoe-oborudovanie/ognetushiteli
+
+  /products/featured:
+    get:
+      tags: [catalog]
+      operationId: getFeaturedProducts
+      summary: Слайды hero на главной
+      description: |
+        Рекламируемые товары первого экрана. Отдаётся список, а не один
+        товар: hero — слайдер, и каждый слайд ведёт на карточку своего
+        товара. Порядок ответа — порядок показа.
+
+        Фото слайда приходит с уже впечатанной синей подложкой и знаками
+        защиты: это исходники заказчика, вёрстка их не дорисовывает.
+      responses:
+        "200":
+          description: Слайды в порядке показа
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeaturedList"
+              example:
+                items:
+                  - id: 101
+                    slug: sapogi-zashchitnye-uteplennye
+                    title: Сапоги защитные утеплённые на ПУ/ПУ подошве с металлическим
+                      подноском
+                    shortTitle: Сапоги защитные утеплённые
+                    subtitle: "на ПУ/ПУ подошве\nс металлическим подноском"
+                    categorySlug: spetsobuv
+                    price: { amount: 5000, currency: RUB, from: true }
+                    rating: { value: 4.9, count: 137 }
+                    badges:
+                      - { kind: stock, label: В наличии много }
+                      - { kind: hit, label: Хит }
+                      - { kind: recommended, label: Рекомендуем }
+                    certifications:
+                      - code: leather
+                        label: Натуральная кожа
+                        mark: Кожа
+                        description: Верх из натуральной кожи — держит форму,
+                          не дубеет на морозе и служит дольше заменителя.
+                      - code: tn
+                        label: Защита от пониженных температур
+                        mark: Тн
+                        description: Утеплённая конструкция для работы на холоде,
+                          испытана до −30 °C.
+                      - code: mun200
+                        label: Ударопрочный подносок 200 Дж
+                        mark: Мун 200
+                        description: Подносок держит удар 200 Дж — это груз 20 кг,
+                          упавший с метра.
+                    images:
+                      - /mock/products/sapogi-zashchitnye-uteplennye.png
+                    inStock: true
+                  - id: 102
+                    slug: botinki-uteplennye-mex
+                    title: Ботинки утеплённые Легион на ПУ/ТПУ подошве, натуральный мех
+                    shortTitle: Ботинки утеплённые Легион
+                    subtitle: "натуральный мех\nна ПУ/ТПУ подошве"
+                    categorySlug: spetsobuv
+                    price: { amount: 4290, currency: RUB, from: true }
+                    rating: { value: 4.8, count: 94 }
+                    badges:
+                      - { kind: stock, label: В наличии много }
+                      - { kind: hit, label: Хит }
+                    certifications:
+                      - code: miz
+                        label: Механические воздействия и загрязнения
+                        mark: МиЗ
+                        description: Защита от истирания, проколов и общих
+                          производственных загрязнений.
+                      - code: shch20
+                        label: Защита от щелочей концентрацией до 20 %
+                        mark: Щ20
+                        description: Материалы не разрушаются от растворов щелочей
+                          концентрацией до 20 %.
+                      - code: ns
+                        label: Защита от сырой нефти
+                        mark: Нс
+                        description: Стойкость к сырой нефти — для промысла,
+                          нефтебаз и наливных эстакад.
+                    images:
+                      - /mock/products/botinki-uteplennye-mex.png
+                    inStock: true
+
+  /products/{slug}:
+    get:
+      tags: [catalog]
+      operationId: getProductBySlug
+      summary: Карточка товара
+      description: |
+        Всё, что показывает страница товара, кроме похожих товаров
+        и страниц отзывов: они докачиваются отдельно, потому что
+        живут своей пагинацией.
+
+        Схема расширяет `ProductSummary`, а не повторяет его поля:
+        цена, артикул и рейтинг на странице товара и в карточке каталога
+        обязаны быть одним и тем же значением, а не двумя похожими.
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+          example: sapogi-zashchitnye-uteplennye
+      responses:
+        "200":
+          description: Товар
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductDetail"
+              example:
+                id: 101
+                slug: sapogi-zashchitnye-uteplennye
+                title: Сапоги защитные утеплённые на ПУ/ПУ подошве с металлическим
+                  подноском
+                shortTitle: Сапоги защитные утеплённые
+                subtitle: "на ПУ/ПУ подошве\nс металлическим подноском"
+                article: "1200101"
+                categorySlug: spetsobuv
+                subcategorySlug: zima-leto
+                brand: { slug: gk-sirius, title: ГК Сириус }
+                price: { amount: 5000, currency: RUB, from: true }
+                oldPrice: { amount: 5900, currency: RUB, from: false }
+                unit: пара
+                rating: { value: 4.9, count: 137 }
+                badges:
+                  - { kind: hit, label: Хит }
+                  - { kind: recommended, label: Рекомендуем }
+                stockLabel: null
+                stockCount: 184
+                inStock: true
+                postpaid: true
+                weight: 2.1
+                images:
+                  - /mock/products/sapogi-zashchitnye-uteplennye.png
+                  - /mock/products/item2.png
+                  - /mock/products/item1.png
+                certifications:
+                  - code: leather
+                    label: Натуральная кожа
+                    mark: Кожа
+                    description: Верх из натуральной кожи — держит форму,
+                      не дубеет на морозе и служит дольше заменителя.
+                  - code: tn
+                    label: Защита от пониженных температур
+                    mark: Тн
+                    description: Утеплённая конструкция для работы на холоде,
+                      испытана до −30 °C.
+                  - code: mun200
+                    label: Ударопрочный подносок 200 Дж
+                    mark: Мун 200
+                    description: Подносок держит удар 200 Дж — это груз 20 кг,
+                      упавший с метра.
+                description:
+                  - Утеплённые сапоги для работы на открытом воздухе и в
+                    неотапливаемых помещениях. Верх из натуральной юфти,
+                    подкладка из искусственного меха, двухслойная подошва
+                    ПУ/ПУ с рифлением против скольжения.
+                  - Металлический подносок выдерживает удар 200 Дж и защищает
+                    пальцы от падающих предметов. Голенище с застёжкой-молнией
+                    и ремнём — сапог быстро надевается и не пропускает снег.
+                variants:
+                  - code: size
+                    title: Размер
+                    options:
+                      - { value: "41", label: "41", available: true, price: null }
+                      - { value: "42", label: "42", available: true, price: null }
+                      - { value: "43", label: "43", available: true, price: null }
+                      - { value: "44", label: "44", available: false, price: null }
+                      - { value: "45", label: "45", available: true, price: null }
+                  - code: color
+                    title: Цвет
+                    options:
+                      - { value: chernyy, label: чёрный, available: true, price: null }
+                specs:
+                  - title: Основные
+                    items:
+                      - { label: Артикул, value: "1200101" }
+                      - { label: Производитель, value: ГК Сириус }
+                      - { label: Страна производства, value: Россия }
+                      - { label: Гарантия, value: 12 месяцев }
+                  - title: Материалы
+                    items:
+                      - { label: Материал верха, value: Натуральная юфть }
+                      - { label: Подкладка, value: Искусственный мех }
+                      - { label: Подошва, value: Двухслойная ПУ/ПУ }
+                      - { label: Метод крепления, value: Литьевой }
+                  - title: Защитные свойства
+                    items:
+                      - { label: Ударопрочный подносок, value: 200 Дж }
+                      - { label: Температурный режим, value: до −30 °C }
+                      - { label: Класс защиты, value: "Мун 200, Тн, Ми" }
+                delivery:
+                  - icon: pickup
+                    title: Самовывоз сегодня
+                    note: г. Ростов-на-Дону, пер. Обский 122/1 — бесплатно
+                  - icon: courier
+                    title: Доставка по городу
+                    note: 350 ₽, бесплатно при заказе от 15 000 ₽
+                  - icon: transport
+                    title: Доставка по России
+                    note: Транспортной компанией от 2 дней
+                  - icon: invoice
+                    title: Оплата по счёту
+                    note: Для юридических лиц и ИП, с НДС и без
+                reviews:
+                  value: 4.9
+                  count: 137
+                  distribution:
+                    - { stars: 5, count: 118 }
+                    - { stars: 4, count: 14 }
+                    - { stars: 3, count: 3 }
+                    - { stars: 2, count: 1 }
+                    - { stars: 1, count: 1 }
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /products/{slug}/related:
+    get:
+      tags: [catalog]
+      operationId: getRelatedProducts
+      summary: Похожие товары и сопутствующие покупки
+      description: |
+        Две ленты внизу страницы товара. Разделены параметром, а не двумя
+        путями: набор полей у них одинаковый, отличается только правило
+        подбора, и это дело бэкенда.
+
+        Обе ленты отдают только товары в наличии (`inStock: true`). Смысл
+        «похожих» — дать замену: их открывают из корзины у товара, который
+        кончился, и предлагать взамен ещё один отсутствующий незачем.
+        Фронт на это правило опирается и повторно не фильтрует.
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+          example: sapogi-zashchitnye-uteplennye
+        - name: kind
+          in: query
+          description: |
+            `similar` — тот же тип товара и близкая цена;
+            `bought-together` — то, чем этот товар дополняют.
+          schema:
+            type: string
+            enum: [similar, bought-together]
+            default: similar
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 20, default: 10 }
+      responses:
+        "200":
+          description: Товары в порядке показа
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductSummaryList"
+              example:
+                items:
+                  - id: 102
+                    slug: botinki-uteplennye-mex
+                    title: Ботинки утеплённые Легион на ПУ/ТПУ подошве, натуральный мех
+                    article: "1200102"
+                    categorySlug: spetsobuv
+                    price: { amount: 4290, currency: RUB, from: true }
+                    oldPrice: { amount: 4990, currency: RUB, from: false }
+                    unit: пара
+                    rating: { value: 4.8, count: 94 }
+                    badges: [{ kind: hit, label: Хит }]
+                    stockLabel: null
+                    images:
+                      - /mock/products/botinki-uteplennye-mex.png
+                      - /mock/products/item1.png
+                    inStock: true
+                    postpaid: true
+                    weight: 1.8
+                    stockCount: 96
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /products/{slug}/reviews:
+    get:
+      tags: [catalog]
+      operationId: getProductReviews
+      summary: Отзывы о товаре
+      description: |
+        Первые отзывы приходят вместе со страницей, дальше докачиваются
+        порциями с клиента. Сводка повторяется в каждом ответе — блок
+        с распределением по звёздам не должен ждать первой страницы.
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+          example: sapogi-zashchitnye-uteplennye
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [new, rating-desc, rating-asc]
+            default: new
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - name: perPage
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 50, default: 5 }
+      responses:
+        "200":
+          description: Страница отзывов
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductReviewPage"
+              example:
+                summary:
+                  value: 4.9
+                  count: 137
+                  distribution:
+                    - { stars: 5, count: 118 }
+                    - { stars: 4, count: 14 }
+                    - { stars: 3, count: 3 }
+                    - { stars: 2, count: 1 }
+                    - { stars: 1, count: 1 }
+                items:
+                  - id: 9101
+                    author: Сергей М.
+                    rating: 5
+                    publishedAt: "2026-06-18T09:24:00+03:00"
+                    text: Взяли на бригаду из двенадцати человек, отходили зиму
+                      на улице — ни один шов не разошёлся.
+                    pros: Тёплые, подносок реально жёсткий
+                    cons: null
+                    verified: true
+                  - id: 9102
+                    author: Ирина К.
+                    rating: 4
+                    publishedAt: "2026-05-30T14:02:00+03:00"
+                    text: Размер маломерит, брали на размер больше — сели хорошо.
+                    pros: Цена
+                    cons: Маломерят
+                    verified: true
+                page: 1
+                perPage: 5
+                total: 137
+                totalPages: 28
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+    post:
+      tags: [catalog]
+      operationId: createProductReview
+      summary: Оставить отзыв о товаре
+      description: |
+        Автора в теле нет намеренно: имя берётся из профиля, а когда
+        появится авторизация — из сессии. Принимать его от клиента значит
+        разрешить подписаться кем угодно.
+
+        Отметку «подтверждённая покупка» ставит бэкенд, сверяясь с заказами
+        пользователя: клиенту тут верить нечему, а поле `verified` попадает
+        в выдачу и влияет на доверие к отзыву.
+
+        Один пользователь — один отзыв на товар. Повторная отправка отвечает
+        409, а не создаёт второй: «Покупки» на этот случай показывают уже
+        поставленную оценку вместо кнопки.
+
+        Модерация остаётся за бэкендом. Если она включена, отзыв вернётся
+        созданным, но в общую выдачу попадёт после проверки — фронт
+        показывает его автору сразу, иначе кнопка выглядит сломанной.
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema: { type: string }
+          example: sapogi-zashchitnye-uteplennye
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductReviewDraft"
+            example:
+              rating: 5
+              text: Взяли на бригаду, отходили зиму на улице — ни один шов
+                не разошёлся.
+              pros: Тёплые, подносок жёсткий
+              cons: null
+      responses:
+        "201":
+          description: Отзыв создан
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductReview"
+        "400":
+          description: Отзыв не прошёл проверку
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          description: Отзыв об этом товаре уже оставлен
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: already_reviewed
+                message: Вы уже оставили отзыв об этом товаре
+
+  /products:
+    get:
+      tags: [catalog]
+      operationId: getProducts
+      summary: Листинг товаров с фильтрами (страница каталога и поисковые подсказки)
+      description: |
+        Единственный источник выдачи каталога. Все фильтры сайдбара —
+        обычные query-параметры, поэтому состояние страницы целиком
+        описывается адресом: ссылку можно переслать, а «назад» в браузере
+        возвращает ровно ту же выдачу.
+
+        Значения фильтров и их счётчики отдаёт `/catalog/filters`.
+      parameters:
+        - $ref: "#/components/parameters/Query"
+        - $ref: "#/components/parameters/Category"
+        - $ref: "#/components/parameters/Subcategory"
+        - $ref: "#/components/parameters/Brand"
+        - $ref: "#/components/parameters/Type"
+        - $ref: "#/components/parameters/Availability"
+        - $ref: "#/components/parameters/Offer"
+        - $ref: "#/components/parameters/PriceMin"
+        - $ref: "#/components/parameters/PriceMax"
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [popular, price-asc, price-desc, rating, new]
+            default: popular
+        - name: ids
+          in: query
+          description: |
+            Выборка по идентификаторам — для блока «Недавно вы смотрели»,
+            где список id хранится в браузере. Задан `ids` — остальные
+            фильтры игнорируются, порядок ответа повторяет порядок запроса.
+          schema:
+            type: array
+            items: { type: integer }
+          style: form
+          explode: true
+        - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+        - name: perPage
+          in: query
+          description: |
+            Размер страницы. Каталог просит 3 линии текущего вида: 9 карточек
+            в трёхколоночной сетке и 15 в пятиколоночной.
+          schema: { type: integer, minimum: 1, maximum: 60, default: 15 }
+      responses:
+        "200":
+          description: Страница результатов
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductPage"
+              example:
+                items:
+                  - id: 101
+                    slug: sapogi-zashchitnye-uteplennye
+                    title: Сапоги защитные утеплённые на ПУ/ПУ подошве с металлическим
+                      подноском
+                    article: "1200101"
+                    categorySlug: spetsobuv
+                    price: { amount: 5000, currency: RUB, from: true }
+                    oldPrice: { amount: 5900, currency: RUB, from: false }
+                    unit: пара
+                    rating: { value: 4.9, count: 137 }
+                    badges: [{ kind: hit, label: Хит }]
+                    stockLabel: null
+                    images:
+                      - /mock/products/sapogi-zashchitnye-uteplennye.png
+                      - /mock/products/item2.png
+                    inStock: true
+                    postpaid: true
+                    weight: 2.1
+                    stockCount: 184
+                  - id: 104
+                    slug: kostyum-rabochiy-master-seryy
+                    title: Костюм рабочий Мастер (тк.Смесовая,210) куртка и брюки,
+                      т.серый/св.серый
+                    article: "1200104"
+                    categorySlug: spetsodezhda
+                    price: { amount: 7450, currency: RUB, from: true }
+                    oldPrice: { amount: 8900, currency: RUB, from: false }
+                    unit: шт
+                    rating: { value: 4.7, count: 82 }
+                    badges: [{ kind: recommended, label: Рекомендуем }]
+                    stockLabel: null
+                    images:
+                      - /mock/products/kostyum-rabochiy-seryy.png
+                      - /mock/products/item1.png
+                    inStock: true
+                    postpaid: true
+                    weight: 1.6
+                    stockCount: 212
+                page: 1
+                perPage: 15
+                total: 168
+                totalPages: 12
+
+  /catalog/filters:
+    get:
+      tags: [catalog]
+      operationId: getCatalogFilters
+      summary: Значения фильтров каталога со счётчиками
+      description: |
+        Отдельный запрос от `/products`, потому что у них разный жизненный
+        цикл: выдача перезапрашивается на «Показать ещё» и при смене страницы,
+        а фильтры — только когда меняется сам набор условий.
+
+        Счётчики считаются с учётом уже применённых фильтров, как в Ozon:
+        выбрали производителя — в «Типе» останутся только его типы.
+        Исключение — сама группа, внутри которой считается вариант:
+        её текущий выбор при подсчёте не учитывается, иначе выбор одного
+        чекбокса обнулял бы счётчики всех соседних.
+      parameters:
+        - $ref: "#/components/parameters/Query"
+        - $ref: "#/components/parameters/Category"
+        - $ref: "#/components/parameters/Subcategory"
+        - $ref: "#/components/parameters/Brand"
+        - $ref: "#/components/parameters/Type"
+        - $ref: "#/components/parameters/Availability"
+        - $ref: "#/components/parameters/Offer"
+        - $ref: "#/components/parameters/PriceMin"
+        - $ref: "#/components/parameters/PriceMax"
+      responses:
+        "200":
+          description: Группы фильтров в порядке показа в сайдбаре
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CatalogFilters"
+              example:
+                price: { min: 590, max: 18900 }
+                subcategories:
+                  - { value: zimnyaya, label: зимняя, count: 41 }
+                  - { value: letnyaya, label: летняя, count: 38 }
+                  - { value: zashchitnaya, label: защитная, count: 22 }
+                offers:
+                  - { value: all, label: Все, count: 168 }
+                  - { value: hit, label: Хит продаж, count: 64 }
+                  - { value: recommended, label: Рекомендуем, count: 71 }
+                  - { value: sale, label: Со скидкой, count: 48 }
+                  - { value: new, label: Новинки, count: 22 }
+                brands:
+                  - { value: gk-sirius, label: ГК Сириус, count: 11 }
+                  - { value: gk-spetsobedinenie, label: ГК Спецобъединение, count: 23 }
+                  - { value: fakel-spetsodezhda, label: Факел-спецодежда, count: 12 }
+                  - { value: expert-spetsodezhda, label: Эксперт спецодежда, count: 12 }
+                availability:
+                  - { value: any, label: Все, count: 168 }
+                  - { value: in-stock, label: В наличии много, count: 103 }
+                  - { value: low, label: Осталось мало, count: 39 }
+                  - { value: expected, label: Ожидается, count: 26 }
+                types:
+                  - { value: all, label: Все, count: 103 }
+                  - { value: bandana, label: Бандана, count: 23 }
+                  - { value: bahily, label: Бахилы, count: 23 }
+                  - { value: belyo, label: Бельё, count: 23 }
+                  - { value: bluza, label: Блуза, count: 23 }
+                  - { value: bryuki, label: Брюки, count: 23 }
+                  - { value: galstuk, label: Галстук, count: 23 }
+                  - { value: golovnoy-ubor, label: Головной убор, count: 23 }
+
+  /catalog/banners:
+    get:
+      tags: [content]
+      operationId: getCatalogBanners
+      summary: Слайдер рекламируемых товаров над каталогом
+      description: |
+        Широкие баннеры под шапкой каталога. Набор зависит от категории:
+        в «Спецобуви» рекламируется обувь, а не костюмы.
+      parameters:
+        - $ref: "#/components/parameters/Category"
+      responses:
+        "200":
+          description: Баннеры в порядке показа
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CatalogBannerList"
+              example:
+                items:
+                  - id: 101
+                    title: Сапоги защитные утеплённые
+                    subtitle: "на ПУ/ПУ подошве\nс металлическим подноском"
+                    image: /mock/products/sapogi-zashchitnye-uteplennye.png
+                    href: /product/sapogi-zashchitnye-uteplennye
+                    certifications:
+                      - { code: leather, label: Натуральная кожа }
+                      - { code: tn, label: Защита от пониженных температур }
+                      - { code: mun200, label: Ударопрочный подносок 200 Дж }
+                  - id: 110
+                    title: Мост задний в сборе
+                    subtitle: "для ГАЗель 3302\nсо ступицами и тормозами"
+                    image: /mock/products/most-gazel.png
+                    href: /product/most-zadniy-gazel-3302
+                    certifications: []
+                  - id: 111
+                    title: Жидкость незамерзающая
+                    subtitle: "−30 °C, канистра 5 л\nбез запаха"
+                    image: /mock/products/nezamerzayka.png
+                    href: /product/nezamerzayka-30
+                    certifications: []
+
+  /catalog/description:
+    get:
+      tags: [content]
+      operationId: getCatalogDescription
+      summary: Текстово-рекламный блок под каталогом
+      description: |
+        SEO-текст категории: что представлено в каталоге и преимущества.
+        Разный для каждой категории, поэтому приходит с бэкенда, а не зашит
+        в вёрстку.
+      parameters:
+        - $ref: "#/components/parameters/Category"
+      responses:
+        "200":
+          description: Описание категории
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CatalogDescription"
+              example:
+                title: Компания «СпецЛегион» представляет вашему вниманию большой выбор
+                  спецодежды для разных видов деятельности.
+                offeringsTitle: "У нас представлены:"
+                offerings:
+                  - зимняя и летняя спецодежда;
+                  - для охранных структур;
+                  - одежда для туризма, охоты и рыбалки;
+                  - медицинская спецодежда;
+                  - для сферы услуг;
+                  - для пищевой промышленности.
+                advantagesTitle: Преимущества предлагаемой спецодежды
+                advantages:
+                  - icon: adv-quality
+                    title: Высокое качество.
+                    text: Вся спецодежда, которая представлена в нашем каталоге
+                      соответствует стандартам ГОСТ и сделана из прочных,
+                      экологичных материалов. Мы предлагаем удобные модели,
+                      разработанные специально для выполнения важных
+                      производственных функций.
+                  - icon: adv-branding
+                    title: Брендирование.
+                    text: При покупке рабочей одежды, вы можете заказать брендирование
+                      и нанести на одежду фирменный логотип.
+                  - icon: adv-assortment
+                    title: Широкий ассортимент.
+                    text: На сайте представлены костюмы, спецобувь и аксессуары. Здесь
+                      вы сможете собрать полную экипировку для сотрудников
+                      и обеспечить идеальные условия труда и высокий уровень
+                      комфорта для каждого специалиста компании. На сайте
+                      представлена удобная система фильтров, по которой вы сразу
+                      сможете найти нужные размеры, ткани, покрой, цветовую гамму,
+                      фактуру, бренд и часовой пояс, в котором рекомендовано
+                      использовать форму.
+
+  /products/best-offers:
+    get:
+      tags: [catalog]
+      operationId: getBestOffers
+      summary: Лучшие предложения для главной
+      description: |
+        Товары, сильные сразу по нескольким признакам: хит продаж, высокий
+        рейтинг и большой остаток на складе.
+
+        На главной сначала видна одна линия из 5 карточек, кнопка
+        «Загрузить ещё» раскрывает остальные три линии.
+      parameters:
+        - {
+            name: limit,
+            in: query,
+            schema: { type: integer, minimum: 1, maximum: 40, default: 20 },
+          }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+      responses:
+        "200":
+          description: Порция лучших предложений
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BestOffersPage"
+              example:
+                total: 20
+                limit: 20
+                offset: 0
+                items:
+                  - id: 101
+                    slug: sapogi-zashchitnye-uteplennye
+                    title: Сапоги защитные утеплённые на ПУ/ПУ подошве с металлическим
+                      подноском
+                    article: "1200101"
+                    categorySlug: spetsobuv
+                    price: { amount: 5000, currency: RUB, from: true }
+                    oldPrice: { amount: 5900, currency: RUB, from: false }
+                    unit: пара
+                    rating: { value: 4.9, count: 137 }
+                    badges:
+                      - { kind: hit, label: Хит }
+                      - { kind: recommended, label: Рекомендуем }
+                    stockLabel: null
+                    images:
+                      - /mock/products/sapogi-zashchitnye-uteplennye.png
+                      - /mock/products/item2.png
+                    inStock: true
+                    postpaid: true
+                    weight: 2.1
+                    stockCount: 184
+                  - id: 106
+                    slug: kostyum-zimniy-favorit-1
+                    title: Костюм зимний Фаворит-1 (тк.Смесовая,210) брюки, т.серый/св.серый
+                    article: "1200106"
+                    categorySlug: spetsodezhda
+                    price: { amount: 9450, currency: RUB, from: true }
+                    oldPrice: { amount: 11200, currency: RUB, from: false }
+                    unit: шт
+                    rating: { value: 4.9, count: 143 }
+                    badges:
+                      - { kind: hit, label: Хит }
+                      - { kind: sale, label: Скидка }
+                    stockLabel: null
+                    images:
+                      - /mock/promo/kostyum-zimniy-favorit.png
+                      - /mock/products/item1.png
+                    inStock: true
+                    postpaid: true
+                    weight: 1.6
+                    stockCount: 118
+
+  /products/seasonal-offers:
+    get:
+      tags: [catalog]
+      operationId: getSeasonalOffers
+      summary: Сезонные предложения
+      description: |
+        Товары под текущий сезон. На главной видны две линии по 5 карточек,
+        кнопка «Загрузить ещё» раскрывает ещё три линии.
+      parameters:
+        - {
+            name: limit,
+            in: query,
+            schema: { type: integer, minimum: 1, maximum: 40, default: 25 },
+          }
+        - { name: offset, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+      responses:
+        "200":
+          description: Порция сезонных предложений
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BestOffersPage"
+              example:
+                total: 25
+                limit: 25
+                offset: 0
+                items:
+                  - id: 107
+                    slug: kostyum-zimniy-truzhenik-ultra
+                    title: Костюм зимний Труженик-Ультра (тк.Смесовая,210) брюки, т.серый/красный
+                    article: "1200107"
+                    categorySlug: spetsodezhda
+                    price: { amount: 8900, currency: RUB, from: true }
+                    oldPrice: null
+                    unit: шт
+                    rating: { value: 4.8, count: 117 }
+                    badges: [{ kind: hit, label: Хит }]
+                    stockLabel: null
+                    images: [/mock/products/item1.png, /mock/products/item2.png]
+                    inStock: true
+                    postpaid: true
+                    weight: 1.6
+                    stockCount: 87
+                  - id: 105
+                    slug: polukombinezon-zimniy-severyanin
+                    title: Полукомбинезон зимний Северянин (тк.Оксфорд) на утеплителе, т.синий
+                    article: "1200105"
+                    categorySlug: spetsodezhda
+                    price: { amount: 6890, currency: RUB, from: true }
+                    oldPrice: null
+                    unit: шт
+                    rating: { value: 4.8, count: 59 }
+                    badges: [{ kind: hit, label: Хит }]
+                    stockLabel: null
+                    images:
+                      - /mock/products/polukombinezon-zimniy.png
+                      - /mock/products/item2.png
+                    inStock: true
+                    postpaid: true
+                    weight: 1.1
+                    stockCount: 74
+  /products/upcoming:
+    get:
+      tags: [catalog]
+      operationId: getUpcomingProducts
+      summary: Скоро в продаже
+      responses:
+        "200":
+          description: Анонсы товаров, которые вот-вот появятся
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UpcomingList"
+              example:
+                items:
+                  - id: 1
+                    kicker: Костюм
+                    article: КОСТ720
+                    title: Сириус-Стан
+                    subtitle: Куртка, жилет и брюки
+                    image: /mock/upcoming/sirius-stan.png
+                    featured: true
+                  - id: 2
+                    kicker: Зимняя спецодежда
+                    article: null
+                    title: Брюки
+                    subtitle: null
+                    image: /mock/upcoming/bryuki.png
+                    featured: false
+                  - id: 3
+                    kicker: Зимняя спецодежда
+                    article: null
+                    title: Брюки
+                    subtitle: null
+                    image: /mock/upcoming/bryuki.png
+                    featured: false
+
+  /services:
+    get:
+      tags: [content]
+      operationId: getServices
+      summary: Услуги компании для слайдера на главной и меню футера
+      responses:
+        "200":
+          description: Услуги в порядке показа
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServiceList"
+              example:
+                items:
+                  - {
+                      id: 1,
+                      slug: blagoustroystvo-territorii,
+                      title: Благоустройство территории,
+                      image: /mock/services/blagoustroystvo.png,
+                    }
+                  - {
+                      id: 2,
+                      slug: individualnyy-poshiv,
+                      title: Индивидуальный пошив спецодежды,
+                      image: /mock/services/poshiv.png,
+                    }
+                  - {
+                      id: 3,
+                      slug: termotransfernaya-pechat,
+                      title: Термотрансферная печать логотипов,
+                      image: /mock/services/pechat.png,
+                    }
+                  - {
+                      id: 4,
+                      slug: proizvodstvo-nakleek,
+                      title: Производство термотрансферных наклеек,
+                      image: /mock/services/nakleyki.png,
+                    }
+                  - {
+                      id: 5,
+                      slug: tablichki-bannery-stendy,
+                      title: "Изготовление табличек, баннеров, стендов",
+                      image: /mock/services/tablichki.png,
+                    }
+                  - {
+                      id: 6,
+                      slug: uchastie-v-tenderah,
+                      title: Участие в тендерах,
+                      image: /mock/services/tendery.png,
+                    }
+
+  /newsletter/subscribe:
+    post:
+      tags: [content]
+      operationId: subscribeToNewsletter
+      summary: Подписка на акции и новости
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+      responses:
+        "204": { description: Подписка оформлена }
+        "422":
+          description: Некорректный адрес
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: invalid_email
+                message: Проверьте адрес электронной почты
+
+  /partners:
+    get:
+      tags: [content]
+      operationId: getPartners
+      summary: Логотипы брендов-партнёров
+      responses:
+        "200":
+          description: Партнёры в порядке показа
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PartnerList"
+              example:
+                items:
+                  - id: 1
+                    name: ЗападБалтОбувь
+                    logo: /mock/partners/zapadbaltobuv.png
+                    url: https://magazinsiz.ru/
+                  - id: 2
+                    name: Костромская Текстильная Компания
+                    logo: /mock/partners/ktk.png
+                    url: https://zhiletoptom.ru/
+                  - id: 3
+                    name: 3M
+                    logo: /mock/partners/3m.png
+                    url: https://3m-shop.su/
+                  - id: 4
+                    name: Manipula
+                    logo: /mock/partners/manipula.png
+                    url: https://manipulas.ru/
+                  - id: 5
+                    name: Nordman
+                    logo: /mock/partners/nordman.png
+                    url: https://www.nordman.ru/
+                  - id: 6
+                    name: Vento
+                    logo: /mock/partners/vento.png
+                    url: https://vento.ru/
+                  - id: 7
+                    name: Vento
+                    logo: /mock/partners/vento.png
+                    url: https://vento.ru/
+
+  /blog/posts:
+    get:
+      tags: [content]
+      operationId: getBlogPosts
+      summary: Последние публикации из телеграм-канала
+      parameters:
+        - {
+            name: limit,
+            in: query,
+            schema: { type: integer, minimum: 1, maximum: 12, default: 3 },
+          }
+      responses:
+        "200":
+          description: Публикации, свежие сверху
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPostList"
+              example:
+                channelUrl: https://t.me/speclegion
+                items:
+                  - id: 1
+                    category: Общие советы
+                    publishedAt: "2024-12-24T12:12:00+03:00"
+                    title: Сроки хранения и использования СИЗ
+                    excerpt: Каждый из нас понимает очевидную вещь; сложившаяся структура организации выявляет срочную.
+                    image: /mock/blog/post.jpg
+                    url: https://t.me/speclegion/1
+                  - id: 2
+                    category: Общие советы
+                    publishedAt: "2024-12-24T12:12:00+03:00"
+                    title: Сроки хранения и использования СИЗ
+                    excerpt: Каждый из нас понимает очевидную вещь; сложившаяся структура организации выявляет срочную.
+                    image: /mock/blog/post.jpg
+                    url: https://t.me/speclegion/2
+                  - id: 3
+                    category: Общие советы
+                    publishedAt: "2024-12-24T12:12:00+03:00"
+                    title: Сроки хранения и использования СИЗ
+                    excerpt: Каждый из нас понимает очевидную вещь; сложившаяся структура организации выявляет срочную.
+                    image: /mock/blog/post.jpg
+                    url: https://t.me/speclegion/3
+
+  /content/pages/{slug}:
+    get:
+      tags: [content]
+      operationId: getContentPage
+      summary: Текстовая страница — о компании, политика, помощь, оплата, доставка, гарантия
+      description: |
+        Страницы, у которых нет ничего, кроме текста: заголовки, абзацы,
+        списки и этапы с иконками. Одним эндпоинтом, а не шестью, потому
+        что раскладка у них общая, а различается только содержимое —
+        и редактировать его заказчик будет в одном месте.
+
+        Prism поднят с `--dynamic=false` и на любой `slug` отдаёт пример
+        ниже, поэтому тексты фронт берёт из реестра `mock/content-pages.ts`
+        — как и товары. Пример обязан повторять то, что лежит в реестре.
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [company, policy, help, payment, delivery, warranty]
+      responses:
+        "200":
+          description: Содержимое страницы
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContentPage"
+              example:
+                slug: company
+                title: О компании
+                description: Производство и продажа спецодежды, спецобуви и СИЗ с 2010 года. Нанесение логотипов, работа по 44-ФЗ и 223-ФЗ, доставка своим транспортом.
+                blocks:
+                  - type: paragraph
+                    lead: true
+                    text: «Спецлегион» — это надёжная и профессиональная компания, которая уже более 10 лет занимается производством и продажей спецодежды с нанесением логотипов любой сложности на неё, спецобуви, средств индивидуальной защиты, запчастей для спецтехники, строительных материалов, пожарного оборудования, хозяйственных товаров, термоэтикеток, инструментов и товаров по охране труда. Кроме того, мы также занимаемся благоустройством детских, спортивных и игровых зон.
+                  - type: paragraph
+                    text: Наша компания гордится своей многофункциональностью и широким спектром услуг.
+                  - type: paragraph
+                    text: Мы готовы предложить вам работу под «ключ», то есть работать по заявкам заказчиков с индивидуальным подходом и выполнять все задачи на 100%.
+                  - type: paragraph
+                    text: Мы предлагаем нашим клиентам только лучшие решения и всегда готовы принять вызов и реализовать самые сложные задачи. За годы успешной работы мы зарекомендовали себя как надёжного и ответственного партнёра при работе с коммерческими организациями и выполнили множество государственных контрактов в соответствии с законами ФЗ-44 и ФЗ-223.
+                  - type: paragraph
+                    text: Мы гарантируем обработку заказов в течение 30 минут и предлагаем гибкую систему оплаты, включая возможность приобретения товара в рассрочку на индивидуальных условиях.
+                  - type: paragraph
+                    text: Мы также берём на себя расходы по доставке заказа, включая использование нашего собственного транспорта.
+                  - type: paragraph
+                    text: Мы ценим доверие наших клиентов и всегда стремимся предложить им только лучшее.
+                  - type: paragraph
+                    text: Сотрудничество с нами — это гарантия качественного обслуживания и успешного решения любых задач. Вы можете быть уверены, что с нами Ваш бизнес будет процветать и развиваться.
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /about:
+    get:
+      tags: [content]
+      operationId: getAbout
+      summary: Блок «О компании» на главной
+      responses:
+        "200":
+          description: Текст, показатели и подтверждения
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/About"
+              example:
+                title: О компании
+                paragraphs:
+                  - «Спецлегион» — это надёжная и профессиональная компания, которая уже более 10 лет занимается производством и продажей спецодежды с нанесением логотипов любой сложности на неё, спецобуви, средств индивидуальной защиты, запчастей для спецтехники, строительных материалов, пожарного оборудования, хозяйственных товаров, термоэтикеток, инструментов и товаров по охране труда.
+                  - Кроме того, мы также занимаемся благоустройством детских, спортивных и игровых зон. Наша компания гордится своей многофункциональностью и широким спектром услуг.
+                image: /mock/about/team.png
+                detailsUrl: null
+                facts:
+                  - { icon: icon-937-chart, label: Участие в тендерах }
+                  - { icon: icon-948-gear, label: С 2010 г. на рынке }
+                certificates:
+                  - {
+                      icon: icon-931-blueprint,
+                      text: Компания включена в регистр проверенных организаций,
+                    }
+                  - {
+                      icon: icon-938-coding,
+                      text: Сертифицирована требованиям оптовой торговли в сфере охраны труда ГОСТ Р ИСО 9001-2015,
+                    }
+
+  /reviews:
+    get:
+      tags: [content]
+      operationId: getReviews
+      summary: Отзывы о компании — блок на главной и страница «Отзывы»
+      parameters:
+        - {
+            name: limit,
+            in: query,
+            schema: { type: integer, minimum: 1, maximum: 60, default: 6 },
+          }
+      responses:
+        "200":
+          description: Отзывы, свежие первыми
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReviewList"
+              example:
+                total: 3
+                rating: { value: 4.7, count: 3 }
+                items:
+                  - id: 3
+                    company: null
+                    author: Сергей Мироненко
+                    rating: 4
+                    publishedAt: "2025-05-02T18:05:00+03:00"
+                    text: Брал зимние ботинки и краги для себя, забирал со склада на Обском. Размер по таблице подошёл, консультант помог выбрать между двумя моделями и не навязывал дороже. Снял звезду за то, что склад работает до шести — после смены успеть тяжело.
+                    attachment: null
+                    url: null
+                  - id: 2
+                    company: ООО «Дон-Строй-Ресурс»
+                    author: Каменева О.В.
+                    rating: 5
+                    publishedAt: "2025-03-11T10:40:00+03:00"
+                    text: Одевали бригаду из сорока человек к весенне-летнему сезону. Подобрали размеры по нашим замерам, нанесли логотип на куртки и жилеты, отгрузили одной поставкой в оговорённый срок. Отдельное спасибо за закрывающие документы — пришли вместе с грузом, бухгалтерию не пришлось дёргать.
+                    attachment: null
+                    url: null
+                  - id: 1
+                    company: ООО «Промметсервис-М»
+                    author: Безгубов Д.А.
+                    rating: 5
+                    publishedAt: "2024-12-24T12:12:00+03:00"
+                    text: ООО «Промметсервис-М» в лице генерального директора Безгубова Дмитрия Анатольевича выражает благодарность компании «СпецЛегион» за плодотворное сотрудничество в сфере поставок спецодежды, обуви и СИЗ для наших сотрудников. Мы высоко ценим работу с Вашей компанией, благодарим за сотрудничество и взаимопонимание.
+                    attachment: null
+                    url: null
+
+    post:
+      tags: [content]
+      operationId: createReview
+      summary: Оставить отзыв о компании
+      description: |
+        Форма на странице «Отзывы». Тело — `multipart/form-data`, потому что
+        к отзыву можно приложить файл: слать картинку в JSON, закодировав
+        в base64, значит раздуть запрос на треть и потерять потоковую
+        загрузку на бэкенде.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/ReviewDraft"
+            encoding:
+              file:
+                contentType: image/jpeg, image/png, image/webp, application/pdf
+      responses:
+        "201":
+          description: Отзыв принят
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Review"
+              example:
+                id: 4
+                company: ООО «Ростсельмаш-Комплект»
+                author: Игнатьев П.С.
+                rating: 5
+                publishedAt: "2026-08-02T11:20:00+03:00"
+                text: Заказывали спецобувь на участок сборки, сорок пар. Отгрузили в срок, размеры совпали с таблицей, брак не попался ни в одной паре.
+                attachment:
+                  {
+                    name: blagodarnost.pdf,
+                    size: 184320,
+                    contentType: application/pdf,
+                    url: null,
+                  }
+        "400":
+          description: Отзыв не прошёл проверку
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: bad_request
+                message: Отзыв не прошёл проверку
+
+  /contacts:
+    get:
+      tags: [content]
+      operationId: getContacts
+      summary: Контакты для шапки, футера и страницы «Контакты»
+      responses:
+        "200":
+          description: Контактные данные
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contacts"
+              example:
+                phones:
+                  - {
+                      phone: "+7 (909) 415-53-59",
+                      phoneHref: "+79094155359",
+                      label: null,
+                    }
+                  - {
+                      phone: "+7 (951) 838-74-74",
+                      phoneHref: "+79518387474",
+                      label: null,
+                    }
+                email: qulahouse@mail.ru
+                address: г. Ростов-на-Дону, пер. Обский 122/1
+                workingHours: пн–пт 10:00–23:00
+                lat: 47.2624
+                lon: 39.6836
+
+  /contacts/message:
+    post:
+      tags: [content]
+      operationId: sendContactMessage
+      summary: Сообщение с формы «Написать сообщение»
+      description: |
+        Письмо уходит на почту компании. Адрес получателя задаётся
+        на бэкенде, а не приходит из браузера: поле «кому» в запросе
+        превратило бы форму в открытый релей для рассылки спама.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactMessage"
+            example:
+              name: Пётр
+              phone: "+79281234567"
+              email: petr@example.com
+              message: Нужен расчёт на 30 зимних костюмов с логотипом. Когда сможете отгрузить?
+              consent: true
+      responses:
+        "202": { description: Сообщение принято и поставлено в отправку }
+        "400":
+          description: Сообщение не прошло проверку
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: bad_request
+                message: Проверьте заполненные поля
+
+  /cart:
+    get:
+      tags: [user]
+      operationId: getCart
+      summary: Содержимое корзины
+      responses:
+        "200":
+          description: Корзина
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cart"
+              example:
+                items: []
+                totalCount: 0
+                totalAmount: { amount: 0, currency: RUB, from: false }
+                totalWeight: null
+    post:
+      tags: [user]
+      operationId: addToCart
+      summary: Добавить товар в корзину
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CartMutation"
+            example: { productId: 101, quantity: 2, variantId: "size=40&color=chernyy" }
+      responses:
+        "200":
+          description: Корзина после изменения
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Cart"
+              example:
+                items:
+                  - id: 101
+                    slug: sapogi-zashchitnye-uteplennye
+                    title: Сапоги защитные утеплённые на ПУ/ПУ подошве с металлическим подноском
+                    article: "1200101"
+                    categorySlug: spetsobuv
+                    price: { amount: 5000, currency: RUB, from: true }
+                    oldPrice: { amount: 5900, currency: RUB, from: false }
+                    unit: пара
+                    rating: { value: 4.9, count: 137 }
+                    badges:
+                      - { kind: hit, label: Хит }
+                      - { kind: recommended, label: Рекомендуем }
+                    stockLabel: null
+                    images:
+                      - /mock/products/sapogi-zashchitnye-uteplennye.png
+                      - /mock/products/item2.png
+                      - /mock/products/item1.png
+                    inStock: true
+                    postpaid: true
+                    weight: 2.1
+                    stockCount: 184
+                    variantId: "size=40&color=chernyy"
+                    variantLabel: "Размер: 40, Цвет: чёрный"
+                    quantity: 2
+                totalCount: 2
+                totalAmount: { amount: 10000, currency: RUB, from: false }
+                totalWeight: 4.2
+
+  /favorites:
+    get:
+      tags: [user]
+      operationId: getFavorites
+      summary: Избранное
+      responses:
+        "200":
+          description: Список избранного
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductSummaryList"
+              example:
+                items: []
+    post:
+      tags: [user]
+      operationId: addToFavorites
+      summary: Добавить в избранное
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductRef"
+      responses:
+        "204": { description: Добавлено }
+
+  /favorites/{productId}:
+    delete:
+      tags: [user]
+      operationId: removeFromFavorites
+      summary: Убрать из избранного
+      parameters:
+        - { name: productId, in: path, required: true, schema: { type: integer } }
+      responses:
+        "204": { description: Удалено }
+
+  /bookmarks:
+    get:
+      tags: [user]
+      operationId: getBookmarks
+      summary: Закладки
+      responses:
+        "200":
+          description: Список закладок
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductSummaryList"
+              example:
+                items: []
+    post:
+      tags: [user]
+      operationId: addToBookmarks
+      summary: Добавить в закладки
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductRef"
+      responses:
+        "204": { description: Добавлено }
+
+  /bookmarks/{productId}:
+    delete:
+      tags: [user]
+      operationId: removeFromBookmarks
+      summary: Убрать из закладок
+      parameters:
+        - { name: productId, in: path, required: true, schema: { type: integer } }
+      responses:
+        "204": { description: Удалено }
+
+  /delivery-services:
+    get:
+      tags: [checkout]
+      operationId: getDeliveryServices
+      summary: Службы, через которые можно забрать заказ
+      responses:
+        "200":
+          description: Список служб
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeliveryServiceList"
+              example:
+                items:
+                  - code: own
+                    title: Свой склад
+                    note: Отгрузка в день заказа, без комиссии
+                  - code: cdek
+                    title: СДЭК
+                    note: Пункты выдачи и постаматы по всей России
+                  - code: pochta
+                    title: Почта России
+                    note: Отделения по всей области
+                  - code: yandex
+                    title: Яндекс Маркет
+                    note: Пункты выдачи и постаматы
+                  - code: ozon
+                    title: Ozon
+                    note: Пункты выдачи рядом с домом
+
+  /pickup-points:
+    get:
+      tags: [checkout]
+      operationId: getPickupPoints
+      summary: Пункты выдачи для корзины и оформления заказа
+      parameters:
+        - name: service
+          in: query
+          description: Оставить только пункты одной службы
+          schema: { type: string, enum: [own, cdek, pochta, yandex, ozon] }
+      responses:
+        "200":
+          description: Список пунктов выдачи
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PickupPointList"
+              example:
+                items:
+                  - id: obskiy
+                    service: own
+                    title: Склад на Обском
+                    address: г. Ростов-на-Дону, пер. Обский 122/1
+                    landmark: въезд со стороны Доватора, склад №3
+                    workingHours: пн–пт 9:00–18:00, сб 10:00–15:00
+                    etaDays: 0
+                    lat: 47.2624
+                    lon: 39.6836
+                    default: true
+                  - id: cdek-sholohova
+                    service: cdek
+                    title: СДЭК на Шолохова
+                    address: г. Ростов-на-Дону, пр. Шолохова 31
+                    landmark: отдельный вход с торца здания
+                    workingHours: пн–пт 9:00–20:00, сб 10:00–16:00
+                    etaDays: 1
+                    lat: 47.2458
+                    lon: 39.7412
+                    default: false
+                  - id: nagibina
+                    service: ozon
+                    title: Ozon на Нагибина
+                    address: г. Ростов-на-Дону, пр. Михаила Нагибина 32а
+                    landmark: ТЦ «Северный», вход с торца
+                    workingHours: ежедневно 10:00–20:00
+                    etaDays: 1
+                    lat: 47.257
+                    lon: 39.718
+                    default: false
+
+  /geocode:
+    get:
+      tags: [checkout]
+      operationId: geocode
+      summary: Поиск места по введённому адресу
+      description: |
+        Превращает набранный человеком адрес в координаты. Нужен карте
+        пунктов выдачи: без него единственный способ узнать, какой пункт
+        ближе, — спросить у браузера геолокацию, а на неё отвечают отказом
+        и на десктопе, и в приватном окне.
+
+        Отдаёт варианты, а не одну точку: «Ленина» есть в каждом городе
+        области, и выбрать нужную должен человек, а не эвристика.
+
+        Настоящий бэкенд проксирует сюда геокодер (Яндекс или DaData) —
+        ключ наружу не отдаётся и остаётся на сервере. Мок отвечает
+        по локальному словарю Ростовской агломерации: тех мест, где
+        реально стоят пункты выдачи.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: Часть адреса — город, район, улица
+          schema: { type: string, minLength: 2 }
+          example: нагибина
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 20, default: 5 }
+      responses:
+        "200":
+          description: |
+            Подходящие места, самое вероятное — первым. Пустой список —
+            это не ошибка: человек мог набрать адрес, которого нет.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GeocodePlaceList"
+              example:
+                items:
+                  - id: rnd-nagibina
+                    label: пр. Михаила Нагибина, Ростов-на-Дону
+                    kind: street
+                    lat: 47.2565
+                    lon: 39.7185
+                  - id: rnd-severnyy
+                    label: Северный жилой массив, Ростов-на-Дону
+                    kind: district
+                    lat: 47.2755
+                    lon: 39.7355
+        "400":
+          description: Запрос короче двух символов
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /delivery-methods:
+    get:
+      tags: [checkout]
+      operationId: getDeliveryMethods
+      summary: Способы получения заказа
+      responses:
+        "200":
+          description: Способы получения
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeliveryMethodList"
+              example:
+                items:
+                  - code: pickup
+                    title: Самовывоз
+                    note: Из пункта выдачи или со склада — бесплатно
+                    price: { amount: 0, currency: RUB, from: false }
+                    etaDays: 1
+                    icon: pickup
+                  - code: courier
+                    title: Курьером
+                    note: По Ростову-на-Дону и области, в день доставки согласуем время
+                    price: { amount: 350, currency: RUB, from: false }
+                    freeFrom: 15000
+                    etaDays: 2
+                    icon: courier
+
+  /payment-methods:
+    get:
+      tags: [checkout]
+      operationId: getPaymentMethods
+      summary: Способы оплаты
+      responses:
+        "200":
+          description: Способы оплаты
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentMethodList"
+              example:
+                items:
+                  - code: card
+                    title: Картой онлайн
+                    note: Visa, Mastercard, МИР — оплата на сайте
+                    requiresPostpaid: false
+                  - code: sbp
+                    title: СБП
+                    note: По QR-коду из приложения банка
+                    requiresPostpaid: false
+                  - code: on-delivery
+                    title: При получении
+                    note: Наличными или картой в пункте выдачи
+                    requiresPostpaid: true
+                  - code: invoice
+                    title: Счёт для юрлица
+                    note: Выставим счёт с НДС, отгрузка после оплаты
+                    requiresPostpaid: false
+
+  /account/profile:
+    get:
+      tags: [account]
+      operationId: getProfile
+      summary: Профиль пользователя
+      responses:
+        "200":
+          description: Профиль
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+              example:
+                firstName: Иван
+                lastName: Долгополов
+                phone: "+7 (909) 415-53-59"
+                phoneHref: "+79094155359"
+                email: qulahouse@mail.ru
+
+  /account/orders:
+    get:
+      tags: [account]
+      operationId: getOrders
+      summary: Заказы пользователя
+      description: |
+        Примера у ответа нет намеренно: внутри заказа лежат товары, а они
+        живут в реестре (`src/shared/api/mock/`), а не в спеке. Пример здесь
+        неизбежно разошёлся бы с каталогом — ровно та ошибка, из-за которой
+        товарные данные из примеров уже убирали.
+      parameters:
+        - name: status
+          in: query
+          description: |
+            `active` — заказы в работе, показываются на странице профиля.
+            `completed` — полученные, из них собрана страница покупок.
+            Без параметра приходят все.
+          schema: { type: string, enum: [active, completed] }
+      responses:
+        "200":
+          description: Список заказов
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderList"
+
+  /account/orders/{id}:
+    get:
+      tags: [account]
+      operationId: getOrder
+      summary: Один заказ с отслеживанием
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Заказ
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          $ref: "#/components/responses/NotFound"
+
+  /orders:
+    post:
+      tags: [checkout]
+      operationId: createOrder
+      summary: Оформить заказ
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderDraft"
+      responses:
+        "201":
+          description: Заказ создан
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400":
+          description: Заказ не прошёл проверку
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /account/reviews:
+    get:
+      tags: [account]
+      operationId: getMyReviews
+      summary: Отзывы, оставленные пользователем
+      description: |
+        Как и у заказов, примера нет: отзыв ссылается на товар из реестра.
+      responses:
+        "200":
+          description: Список отзывов
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserReviewList"
+
+components:
+  parameters:
+    Query:
+      name: q
+      in: query
+      description: Поисковый запрос по названию и артикулу
+      schema: { type: string }
+
+    Category:
+      name: category
+      in: query
+      description: Slug категории
+      schema: { type: string }
+
+    Subcategory:
+      name: subcategory
+      in: query
+      description: Slug подкатегории
+      schema: { type: string }
+
+    Brand:
+      name: brand
+      in: query
+      description: |
+        Slug'и производителей (группа «Ассортимент»). Несколько значений
+        объединяются по ИЛИ, поэтому передаются повторами:
+        `?brand=gk-sirius&brand=fakel-spetsodezhda`.
+      schema:
+        type: array
+        items: { type: string }
+      style: form
+      explode: true
+
+    Type:
+      name: type
+      in: query
+      description: Slug типа товара; `all` или отсутствие — без фильтра
+      schema: { type: string }
+
+    Availability:
+      name: availability
+      in: query
+      description: Наличие на складе
+      schema:
+        type: string
+        enum: [any, in-stock, low, expected]
+        default: any
+
+    Offer:
+      name: offer
+      in: query
+      description: Группа «Наши предложения» — совпадает с `kind` бейджа товара
+      schema:
+        type: string
+        enum: [all, hit, recommended, sale, new]
+        default: all
+
+    PriceMin:
+      name: priceMin
+      in: query
+      description: Нижняя граница цены в рублях, включительно
+      schema: { type: integer, minimum: 0 }
+
+    PriceMax:
+      name: priceMax
+      in: query
+      description: Верхняя граница цены в рублях, включительно
+      schema: { type: integer, minimum: 0 }
+
+  responses:
+    NotFound:
+      description: Ресурс не найден
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            code: not_found
+            message: Товар не найден
+
+  schemas:
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+
+    Money:
+      type: object
+      required: [amount, currency, from]
+      properties:
+        amount: { type: integer, description: Сумма в рублях, без копеек }
+        currency: { type: string, enum: [RUB] }
+        from:
+          type: boolean
+          description: true — цена показывается с префиксом «от»
+
+    Rating:
+      type: object
+      required: [value, count]
+      properties:
+        value: { type: number, minimum: 0, maximum: 5 }
+        count: { type: integer, minimum: 0 }
+
+    Badge:
+      type: object
+      required: [kind, label]
+      properties:
+        kind:
+          type: string
+          enum: [stock, hit, recommended, sale, new, postpaid, limited]
+          description: |
+            Определяет визуальный стиль бейджа. `postpaid` и `limited`
+            показываются в корзине: первый — что позицию можно оплатить
+            после получения, второй — что остаток на складе кончается.
+        label: { type: string }
+
+    Certification:
+      description: |
+        Знак защиты на карточке товара. Три текста, а не один, потому что
+        у знака три разных места показа: подпись под иконкой, заголовок
+        подсказки и её содержимое.
+      type: object
+      required: [code, label, mark, description]
+      properties:
+        code:
+          type: string
+          enum: [leather, tn, mun200, miz, ns, nm, k20, shch20]
+          description: |
+            Маркировка защитных свойств по ГОСТ 12.4.103. Совпадает с именем
+            SVG-иконки бейджа в src/shared/assets/icons/badges:
+            `miz` — механические воздействия и загрязнения,
+            `ns` / `nm` — сырая нефть / нефтяные масла,
+            `k20` / `shch20` — кислоты и щёлочи концентрацией до 20 %.
+        label:
+          type: string
+          description: Короткое название свойства — заголовок подсказки
+        mark:
+          type: string
+          description: |
+            Маркировка, как её печатают на самом изделии: «Мун 200», «Тн».
+            Подписывается под иконкой, чтобы знак читался без наведения —
+            на телефоне подсказку вызвать нечем.
+        description:
+          type: string
+          description: |
+            Расшифровка одним предложением: от чего защищает и в каких
+            пределах. Показывается в подсказке под названием.
+
+    Subcategory:
+      type: object
+      required: [slug, title]
+      properties:
+        slug: { type: string }
+        title: { type: string }
+
+    Category:
+      type: object
+      required: [id, slug, title, icon, productCount, subcategories]
+      properties:
+        id: { type: integer }
+        slug: { type: string }
+        title: { type: string }
+        icon:
+          type: string
+          description: Имя SVG-файла в src/shared/assets/icons/categories
+        productCount: { type: integer, minimum: 0 }
+        subcategories:
+          type: array
+          items: { $ref: "#/components/schemas/Subcategory" }
+
+    CategoryList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Category" }
+
+    PromoSlide:
+      type: object
+      required: [id, title, image, href]
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        image: { type: string }
+        href: { type: string }
+
+    PromoSlideList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/PromoSlide" }
+
+    VariantId:
+      type: string
+      minLength: 1
+      maxLength: 512
+      description: Параметры варианта в порядке групп товара, без начального вопросительного знака.
+      example: "size=40&color=chernyy"
+
+    ProductSummary:
+      type: object
+      required:
+        [
+          id,
+          slug,
+          title,
+          article,
+          categorySlug,
+          price,
+          unit,
+          rating,
+          badges,
+          images,
+          inStock,
+          postpaid,
+          weight,
+          stockCount,
+        ]
+      properties:
+        id: { type: integer }
+        slug: { type: string }
+        title: { type: string }
+        variantId: { $ref: "#/components/schemas/VariantId" }
+        variantLabel:
+          type: string
+          description: Выбранные параметры позиции корзины или заказа
+        variants:
+          type: array
+          description: Возможные варианты в карточке товара и в ответе на выборку по ids
+          items: { $ref: "#/components/schemas/VariantGroup" }
+        article:
+          type: string
+          description: Артикул, показывается под фото в карточке
+        categorySlug: { type: string }
+        price: { $ref: "#/components/schemas/Money" }
+        oldPrice:
+          description: Цена до скидки; null — скидки нет, зачёркнутая цена не рисуется
+          oneOf:
+            - $ref: "#/components/schemas/Money"
+            - type: "null"
+        unit:
+          type: string
+          description: Единица измерения в подписи к цене, например «шт»
+        rating: { $ref: "#/components/schemas/Rating" }
+        badges:
+          type: array
+          items: { $ref: "#/components/schemas/Badge" }
+        stockLabel:
+          type: [string, "null"]
+          description: |
+            Подпись о наличии рядом с артикулом. null — товара хватает,
+            и сообщать нечего: «В наличии много» на каждой карточке выдачи
+            это шум. Заполняется, только когда остаток кончается
+            («Осталось 4») или товар ещё едет («Ожидается»).
+        images:
+          type: array
+          minItems: 1
+          items: { type: string }
+          description: Фото товара для слайдера внутри карточки
+        inStock: { type: boolean }
+        postpaid:
+          type: boolean
+          description: |
+            Товар можно оплатить после получения. От этого зависят бейдж
+            «Постоплата» в корзине и доступность оплаты при получении
+            в оформлении заказа: она включается, только если постоплату
+            допускают все позиции заказа.
+        weight:
+          type: [number, "null"]
+          description: |
+            Масса единицы товара в килограммах; null — не указана.
+            Единица одна на весь каталог намеренно: корзина складывает вес
+            позиций, и разные единицы в сумме дали бы бессмысленное число.
+            Граммы и килограммы разводит форматтер при выводе.
+        stockCount:
+          type: [integer, "null"]
+          description: |
+            Остаток на складе; null — точное число не раскрывается.
+            Нужен и карточке (бейдж «Количество ограничено»), и корзине —
+            счётчик не даёт заказать больше, чем есть.
+
+    ProductSummaryList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/ProductSummary" }
+
+    BestOffersPage:
+      type: object
+      required: [items, total, limit, offset]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/ProductSummary" }
+        total:
+          type: integer
+          minimum: 0
+          description: Сколько всего товаров в блоке — по нему решается, показывать ли «Загрузить ещё»
+        limit: { type: integer, minimum: 1 }
+        offset: { type: integer, minimum: 0 }
+
+    UpcomingProduct:
+      type: object
+      required: [id, kicker, title, image, featured]
+      properties:
+        id: { type: integer }
+        kicker:
+          type: string
+          description: Надстрочная подпись — тип товара или сезон
+        article:
+          type: [string, "null"]
+          description: Артикул, если он уже присвоен
+        title: { type: string }
+        subtitle: { type: [string, "null"] }
+        image: { type: string }
+        featured:
+          type: boolean
+          description: true — широкая карточка на две колонки, как «Сириус-Стан» в макете
+
+    UpcomingList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/UpcomingProduct" }
+
+    Service:
+      type: object
+      required: [id, slug, title, image]
+      properties:
+        id: { type: integer }
+        slug: { type: string }
+        title: { type: string }
+        image: { type: string }
+
+    ServiceList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Service" }
+
+    Partner:
+      type: object
+      required: [id, name, logo, url]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        logo:
+          type: string
+          description: |
+            PNG с чёрным силуэтом логотипа и альфой по яркости оригинала.
+            Серое состояние — пониженная непрозрачность, чёрное на hover —
+            полная; отдельного набора картинок не нужно.
+        url:
+          type: string
+          format: uri
+          description: Сайт бренда, открывается в новой вкладке
+
+    PartnerList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Partner" }
+
+    BlogPost:
+      type: object
+      required: [id, category, publishedAt, title, excerpt, image, url]
+      properties:
+        id: { type: integer }
+        category: { type: string }
+        publishedAt:
+          type: string
+          format: date-time
+          description: Момент публикации в канале; формат вывода задаёт фронт
+        title: { type: string }
+        excerpt: { type: string }
+        image: { type: string }
+        url:
+          type: string
+          format: uri
+          description: Ссылка на пост в телеграме
+
+    BlogPostList:
+      type: object
+      required: [channelUrl, items]
+      properties:
+        channelUrl:
+          type: string
+          format: uri
+          description: Канал целиком — на него ведёт кнопка «Подписаться»
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/BlogPost" }
+
+    ProductPage:
+      type: object
+      required: [items, page, perPage, total, totalPages]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/ProductSummary" }
+        page: { type: integer, minimum: 1 }
+        perPage: { type: integer, minimum: 1 }
+        total:
+          type: integer
+          minimum: 0
+          description: |
+            Сколько товаров нашлось. По нему рисуется цифра в скобках
+            у заголовка каталога и решается, показывать ли «Показать ещё».
+        totalPages: { type: integer, minimum: 0 }
+
+    FilterOption:
+      type: object
+      required: [value, label, count]
+      properties:
+        value:
+          type: string
+          description: Значение для query-параметра — фронт его не переводит
+        label: { type: string, description: Подпись рядом с чекбоксом }
+        count:
+          type: integer
+          minimum: 0
+          description: |
+            Сколько товаров останется, если выбрать этот вариант.
+            Ноль — вариант показывается неактивным, а не прячется:
+            исчезающие пункты сбивают, когда фильтр уже выбран.
+
+    PriceRange:
+      type: object
+      required: [min, max]
+      properties:
+        min: { type: integer, minimum: 0, description: Цена дешёвого товара, ₽ }
+        max: { type: integer, minimum: 0, description: Цена дорогого товара, ₽ }
+
+    CatalogFilters:
+      type: object
+      required: [price, offers, brands, availability, types, subcategories]
+      properties:
+        price:
+          $ref: "#/components/schemas/PriceRange"
+          description: Границы ползунка цены — не выбранные значения, а предел шкалы
+        subcategories:
+          type: array
+          description: |
+            Разделы внутри категории — то же, что перечислено под плиткой
+            категории на главной. Пустой список у категорий без разделов
+            и на общей странице каталога.
+
+            `value` — slug подкатегории. В отличие от остальных групп
+            он уходит не в query, а в путь (`/catalog/spetsobuv/zima-leto`),
+            поэтому фронт рисует их ссылками.
+          items: { $ref: "#/components/schemas/FilterOption" }
+        offers:
+          type: array
+          items: { $ref: "#/components/schemas/FilterOption" }
+        brands:
+          type: array
+          items: { $ref: "#/components/schemas/FilterOption" }
+        availability:
+          type: array
+          items: { $ref: "#/components/schemas/FilterOption" }
+        types:
+          type: array
+          items: { $ref: "#/components/schemas/FilterOption" }
+
+    CatalogBanner:
+      type: object
+      required: [id, title, subtitle, image, href, certifications]
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        subtitle:
+          type: string
+          description: Может содержать `\n` — вёрстка уважает переносы из данных
+        image: { type: string }
+        href: { type: string }
+        certifications:
+          type: array
+          items: { $ref: "#/components/schemas/Certification" }
+
+    CatalogBannerList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/CatalogBanner" }
+
+    CatalogAdvantage:
+      type: object
+      required: [icon, title, text]
+      properties:
+        icon:
+          type: string
+          description: Имя SVG-файла в src/shared/assets/icons/advantages
+        title: { type: string }
+        text: { type: string }
+
+    CatalogDescription:
+      type: object
+      required: [title, offeringsTitle, offerings, advantagesTitle, advantages]
+      properties:
+        title: { type: string }
+        offeringsTitle: { type: string }
+        offerings:
+          type: array
+          items: { type: string }
+          description: Пункты «У нас представлены» — вёрстка раскладывает их в колонки
+        advantagesTitle: { type: string }
+        advantages:
+          type: array
+          items: { $ref: "#/components/schemas/CatalogAdvantage" }
+
+    Product:
+      type: object
+      required:
+        [
+          id,
+          slug,
+          title,
+          subtitle,
+          categorySlug,
+          price,
+          rating,
+          badges,
+          certifications,
+          images,
+          inStock,
+        ]
+      properties:
+        id: { type: integer }
+        slug: { type: string }
+        title: { type: string }
+        shortTitle:
+          type: string
+          description: Укороченный заголовок для hero, если полный слишком длинный
+        subtitle: { type: string }
+        categorySlug: { type: string }
+        price: { $ref: "#/components/schemas/Money" }
+        rating: { $ref: "#/components/schemas/Rating" }
+        badges:
+          type: array
+          items: { $ref: "#/components/schemas/Badge" }
+        certifications:
+          type: array
+          items: { $ref: "#/components/schemas/Certification" }
+        images:
+          type: array
+          items: { type: string }
+        inStock: { type: boolean }
+
+    FeaturedList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Product" }
+
+    Brand:
+      type: object
+      required: [slug, title]
+      properties:
+        slug:
+          type: string
+          description: Совпадает со значением фильтра «Ассортимент» в каталоге
+        title: { type: string }
+
+    SpecItem:
+      type: object
+      required: [label, value]
+      properties:
+        label: { type: string }
+        value: { type: string }
+
+    SpecGroup:
+      type: object
+      required: [title, items]
+      properties:
+        title: { type: string }
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/SpecItem" }
+
+    VariantOption:
+      type: object
+      required: [value, label, available]
+      properties:
+        productTitle:
+          type: string
+          description: Название товара для конкретной фасовки
+        weight:
+          type: [number, "null"]
+          description: Масса конкретной фасовки в кг, null если пока неизвестна
+        value:
+          type: string
+          description: Уходит в query-параметр страницы товара как есть
+        label: { type: string }
+        available:
+          type: boolean
+          description: |
+            false — вариант закончился. Показывается перечёркнутым,
+            а не прячется: исчезающие размеры сбивают выбор.
+        price:
+          description: |
+            Своя цена варианта. null — вариант стоит столько же, сколько
+            товар: у размеров обуви цена одна, а у канистры 5 и 10 литров —
+            разная, и показывать за десять литров цену пятилитровой нельзя.
+          oneOf:
+            - $ref: "#/components/schemas/Money"
+            - type: "null"
+        oldPrice:
+          description: Цена варианта до скидки; null — скидки нет
+          oneOf:
+            - $ref: "#/components/schemas/Money"
+            - type: "null"
+
+    VariantGroup:
+      type: object
+      required: [code, title, options]
+      properties:
+        code:
+          type: string
+          enum: [size, height, color, volume]
+          description: |
+            Имя query-параметра. Выбор варианта отражается в адресе,
+            поэтому ссылку на «45-й размер, чёрный» можно переслать.
+        title: { type: string }
+        options:
+          type: array
+          items: { $ref: "#/components/schemas/VariantOption" }
+
+    DeliveryOption:
+      type: object
+      required: [icon, title, note]
+      properties:
+        icon:
+          type: string
+          enum: [pickup, courier, transport, invoice, warranty, exchange]
+          description: Имя SVG-файла в src/shared/assets/icons/delivery
+        title: { type: string }
+        note: { type: string }
+
+    ReviewSummary:
+      type: object
+      required: [value, count, distribution]
+      properties:
+        value: { type: number, minimum: 0, maximum: 5 }
+        count: { type: integer, minimum: 0 }
+        distribution:
+          type: array
+          description: |
+            По строке на каждую оценку, от пяти звёзд к одной. Сумма обязана
+            сходиться с `count`, иначе гистограмма разойдётся с цифрой
+            рядом со звёздами.
+          items:
+            type: object
+            required: [stars, count]
+            properties:
+              stars: { type: integer, minimum: 1, maximum: 5 }
+              count: { type: integer, minimum: 0 }
+
+    ProductReview:
+      type: object
+      required: [id, author, rating, publishedAt, text, verified]
+      properties:
+        id: { type: integer }
+        author: { type: string }
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        publishedAt: { type: string, format: date-time }
+        text: { type: string }
+        pros: { type: [string, "null"] }
+        cons: { type: [string, "null"] }
+        verified:
+          type: boolean
+          description: Отзыв от подтверждённой покупки — рядом с именем галочка
+
+    ProductReviewDraft:
+      description: |
+        Что уходит на бэкенд по кнопке «Оставить отзыв». Ни автора,
+        ни даты, ни отметки о подтверждённой покупке: всё это проставляет
+        сервер, и присланному клиентом верить нельзя.
+      type: object
+      required: [rating, text]
+      properties:
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+          description: Оценка обязательна — отзыв без неё не попадёт в гистограмму
+        text:
+          type: string
+          minLength: 10
+          maxLength: 2000
+          description: |
+            Нижняя граница отсекает «норм» и «ок»: такой отзыв не помогает
+            выбирать, а место в списке занимает.
+        pros:
+          type: [string, "null"]
+          maxLength: 300
+        cons:
+          type: [string, "null"]
+          maxLength: 300
+
+    ProductReviewPage:
+      type: object
+      required: [summary, items, page, perPage, total, totalPages]
+      properties:
+        summary: { $ref: "#/components/schemas/ReviewSummary" }
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/ProductReview" }
+        page: { type: integer, minimum: 1 }
+        perPage: { type: integer, minimum: 1 }
+        total: { type: integer, minimum: 0 }
+        totalPages: { type: integer, minimum: 0 }
+
+    ProductDetail:
+      description: |
+        Страница товара. Расширяет карточку каталога, а не повторяет её поля:
+        цена, артикул, рейтинг и наличие должны быть одним значением
+        на весь сайт, иначе каталог и карточка расходятся.
+      allOf:
+        - $ref: "#/components/schemas/ProductSummary"
+        - type: object
+          required:
+            [
+              subtitle,
+              brand,
+              description,
+              images,
+              certifications,
+              variants,
+              specs,
+              delivery,
+              reviews,
+            ]
+          properties:
+            shortTitle:
+              type: string
+              description: Укороченный заголовок для hero и хлебных крошек
+            subtitle: { type: string }
+            subcategorySlug: { type: [string, "null"] }
+            brand: { $ref: "#/components/schemas/Brand" }
+            description:
+              type: array
+              items: { type: string }
+              description: Абзацы описания; разметки внутри нет
+            certifications:
+              type: array
+              items: { $ref: "#/components/schemas/Certification" }
+            variants:
+              type: array
+              items: { $ref: "#/components/schemas/VariantGroup" }
+            specs:
+              type: array
+              items: { $ref: "#/components/schemas/SpecGroup" }
+            delivery:
+              type: array
+              items: { $ref: "#/components/schemas/DeliveryOption" }
+            reviews: { $ref: "#/components/schemas/ReviewSummary" }
+
+    ReviewAttachment:
+      description: |
+        Файл, приложенный к отзыву, — благодарственное письмо или фотография.
+        Фронту нужны имя и вес: по ним рисуется плашка вложения. Ссылка
+        появляется, когда файл выложен в хранилище.
+      type: object
+      required: [name, size, contentType, url]
+      properties:
+        name: { type: string }
+        size: { type: integer, minimum: 0, description: Размер в байтах }
+        contentType: { type: string }
+        url: { type: [string, "null"], format: uri }
+
+    Review:
+      description: |
+        Отзыв о компании — не о товаре. У товарных отзывов свой контракт
+        (`ProductReview`): там есть достоинства, недостатки и отметка
+        о подтверждённой покупке, а здесь — организация и вложение.
+      type: object
+      required: [id, company, author, rating, publishedAt, text, attachment]
+      properties:
+        id: { type: integer }
+        company:
+          type: [string, "null"]
+          description: |
+            Организация, от лица которой оставлен отзыв. null — пишет
+            частное лицо: в форме это снятая галочка «пишу от компании».
+        author:
+          type: string
+          description: Подписант — выводится под иконкой кавычек
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        publishedAt: { type: string, format: date-time }
+        text: { type: string }
+        attachment:
+          oneOf:
+            - $ref: "#/components/schemas/ReviewAttachment"
+            - type: "null"
+        url:
+          type: [string, "null"]
+          format: uri
+          description: |
+            Отзыв целиком во внешнем источнике — например, на Яндекс-картах.
+            null и отсутствие поля — отзыв оставлен на сайте и лежит здесь
+            целиком.
+
+    ReviewDraft:
+      description: |
+        Что уходит по кнопке «Оставить отзыв» о компании. Ни даты,
+        ни номера: их проставляет сервер. Согласие на обработку
+        персональных данных обязательно — без него отзыв принимать нельзя.
+      type: object
+      required: [author, rating, text, consent]
+      properties:
+        author: { type: string, minLength: 2, maxLength: 100 }
+        company:
+          type: [string, "null"]
+          maxLength: 150
+          description: Заполнено, когда отзыв пишут от лица организации
+        rating: { type: integer, minimum: 1, maximum: 5 }
+        text:
+          type: string
+          minLength: 10
+          maxLength: 2000
+          description: |
+            Нижняя граница отсекает «норм» и «спасибо»: такой отзыв
+            ничего не сообщает, а место в списке занимает.
+        consent:
+          type: boolean
+          const: true
+          description: Ползунок согласия под формой; false запрос не проходит
+        file:
+          type: string
+          format: binary
+          description: Необязательное вложение — не больше 10 МБ
+
+    ReviewList:
+      type: object
+      required: [items, total, rating]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Review" }
+        total:
+          type: integer
+          minimum: 0
+          description: |
+            Сколько отзывов всего, а не сколько уехало в `items`: главная
+            берёт шесть штук, но подпись «Все отзывы» считает по общему числу.
+        rating: { $ref: "#/components/schemas/Rating" }
+
+    AboutFact:
+      type: object
+      required: [icon, label]
+      properties:
+        icon:
+          type: string
+          description: Имя SVG-файла в src/shared/assets/icons/about
+        label: { type: string }
+
+    AboutCertificate:
+      type: object
+      required: [icon, text]
+      properties:
+        icon: { type: string }
+        text: { type: string }
+
+    About:
+      type: object
+      required: [title, paragraphs, image, facts, certificates]
+      properties:
+        title: { type: string }
+        paragraphs:
+          type: array
+          items: { type: string }
+        image: { type: string }
+        detailsUrl:
+          type: [string, "null"]
+          description: Страница «О компании»; null — кнопка неактивна
+        facts:
+          type: array
+          items: { $ref: "#/components/schemas/AboutFact" }
+        certificates:
+          type: array
+          items: { $ref: "#/components/schemas/AboutCertificate" }
+
+    ContentLink:
+      description: |
+        Ссылка внутри текста. `label` — точная подстрока из `text`:
+        рендерер подменяет её на `<a>`. Готовую разметку бэкенд не присылает
+        намеренно — вставлять чужой HTML в страницу значит доверять ему,
+        а хранить в контенте вёрстку значит переписывать тексты при каждой
+        смене оформления.
+      type: object
+      required: [label, href]
+      properties:
+        label: { type: string }
+        href: { type: string }
+
+    ContentHeading:
+      type: object
+      required: [type, text, level]
+      properties:
+        type: { type: string, enum: [heading] }
+        text: { type: string }
+        level:
+          type: integer
+          enum: [2, 3]
+          description: |
+            Уровень внутри страницы. H1 — это её название, в блоках его
+            не бывает: два H1 на странице ломают структуру документа.
+
+    ContentParagraph:
+      type: object
+      required: [type, text]
+      properties:
+        type: { type: string, enum: [paragraph] }
+        text: { type: string }
+        lead:
+          type: boolean
+          description: Первый абзац — крупнее и полужирным, как в макете «О компании»
+        links:
+          type: array
+          items: { $ref: "#/components/schemas/ContentLink" }
+
+    ContentListItem:
+      type: object
+      required: [text]
+      properties:
+        title:
+          type: string
+          description: Полужирная первая строка пункта — «Курьерская доставка»
+        text: { type: string }
+        links:
+          type: array
+          items: { $ref: "#/components/schemas/ContentLink" }
+        items:
+          type: array
+          description: |
+            Вложенный уровень — глубже одного не бывает: на третьем
+            уровне список перестаёт читаться, и текст нужно делить
+            на разделы, а не углублять.
+          items:
+            type: object
+            required: [text]
+            properties:
+              title: { type: string }
+              text: { type: string }
+              links:
+                type: array
+                items: { $ref: "#/components/schemas/ContentLink" }
+
+    ContentList:
+      type: object
+      required: [type, items]
+      properties:
+        type: { type: string, enum: [list] }
+        ordered:
+          type: boolean
+          description: Нумерованный список; по умолчанию — с тире, как в макете
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/ContentListItem" }
+
+    ContentSteps:
+      description: Этапы с иконками — «Этапы возврата приобретённого товара»
+      type: object
+      required: [type, items]
+      properties:
+        type: { type: string, enum: [steps] }
+        items:
+          type: array
+          items:
+            type: object
+            required: [icon, title, text]
+            properties:
+              icon:
+                type: string
+                description: |
+                  Имя иконки из списка, который знает фронт. Не путь к файлу:
+                  адрес картинки из контента означал бы, что вёрстка грузит
+                  по строке из данных что угодно.
+              title: { type: string }
+              text: { type: string }
+              links:
+                type: array
+                items: { $ref: "#/components/schemas/ContentLink" }
+
+    ContentBlock:
+      oneOf:
+        - $ref: "#/components/schemas/ContentHeading"
+        - $ref: "#/components/schemas/ContentParagraph"
+        - $ref: "#/components/schemas/ContentList"
+        - $ref: "#/components/schemas/ContentSteps"
+      discriminator:
+        propertyName: type
+        mapping:
+          heading: "#/components/schemas/ContentHeading"
+          paragraph: "#/components/schemas/ContentParagraph"
+          list: "#/components/schemas/ContentList"
+          steps: "#/components/schemas/ContentSteps"
+
+    ContentPage:
+      type: object
+      required: [slug, title, description, blocks]
+      properties:
+        slug: { type: string }
+        title:
+          type: string
+          description: H1 страницы; он же — последняя хлебная крошка
+        description:
+          type: [string, "null"]
+          description: |
+            Описание для поисковой выдачи. null — страница обойдётся
+            без `meta description`: выдуманное описание хуже, чем то,
+            что поисковик соберёт из текста сам.
+        blocks:
+          type: array
+          items: { $ref: "#/components/schemas/ContentBlock" }
+
+    Phone:
+      type: object
+      required: [phone, phoneHref, label]
+      properties:
+        phone:
+          type: string
+          description: Отформатированный номер для показа
+        phoneHref:
+          type: string
+          description: "Номер в формате E.164 для ссылки tel:"
+        label:
+          type: [string, "null"]
+          description: |
+            Кому этот номер — «отдел продаж», «бухгалтерия». null, пока
+            заказчик не разделил линии: подпись «Телефон» над номером
+            ничего не добавляет.
+
+    Contacts:
+      type: object
+      required: [phones, email, address, workingHours, lat, lon]
+      properties:
+        phones:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/Phone" }
+          description: |
+            Все номера компании. Первый — основной: он стоит в шапке,
+            в футере и в модалке звонка. Остальные показывает страница
+            контактов, где место есть.
+        email: { type: string, format: email }
+        address: { type: string }
+        workingHours: { type: string }
+        lat:
+          type: number
+          description: |
+            Широта офиса — по ней страница контактов ставит точку на карте
+            и собирает ссылку на маршрут.
+        lon: { type: number, description: Долгота офиса }
+
+    ContactMessage:
+      description: Форма «Написать сообщение» на странице контактов
+      type: object
+      required: [name, phone, message, consent]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 100 }
+        phone:
+          type: string
+          description: "Номер для обратной связи в формате E.164"
+        email:
+          type: [string, "null"]
+          format: email
+          description: |
+            Необязательна: перезвонить можно и по телефону, а лишнее
+            обязательное поле в форме обратной связи стоит части заявок.
+        message: { type: string, minLength: 10, maxLength: 2000 }
+        consent:
+          type: boolean
+          const: true
+          description: Ползунок согласия под формой
+
+    ProductRef:
+      type: object
+      required: [productId]
+      properties:
+        productId: { type: integer }
+
+    CartMutation:
+      type: object
+      required: [productId, quantity]
+      properties:
+        productId: { type: integer }
+        variantId: { $ref: "#/components/schemas/VariantId" }
+        quantity: { type: integer, minimum: 1 }
+
+    CartItem:
+      description: |
+        Позиция корзины — это карточка каталога плюс количество, а не свой
+        усечённый набор полей. Иначе корзине пришлось бы обходиться без
+        бейджей, остатка и веса, и цена в ней жила бы отдельно от цены
+        в каталоге.
+      allOf:
+        - $ref: "#/components/schemas/ProductSummary"
+        - type: object
+          required: [quantity]
+          properties:
+            quantity: { type: integer, minimum: 1 }
+
+    Cart:
+      type: object
+      required: [items, totalCount, totalAmount, totalWeight]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/CartItem" }
+        totalCount: { type: integer, minimum: 0 }
+        totalAmount: { $ref: "#/components/schemas/Money" }
+        totalWeight:
+          type: [number, "null"]
+          description: |
+            Суммарная масса заказа в килограммах; null — ни у одной позиции
+            масса не указана. Позиции без массы в сумму не входят.
+
+    DeliveryService:
+      type: object
+      required: [code, title, note]
+      properties:
+        code:
+          type: string
+          enum: [own, cdek, pochta, yandex, ozon]
+          description: |
+            Кто выдаёт заказ. `own` — собственный склад магазина,
+            остальные — партнёрские сети пунктов выдачи.
+        title: { type: string }
+        note: { type: string }
+
+    DeliveryServiceList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/DeliveryService" }
+
+    PickupPoint:
+      type: object
+      required: [id, service, title, address, workingHours, etaDays, lat, lon, default]
+      properties:
+        id: { type: string }
+        service:
+          type: string
+          enum: [own, cdek, pochta, yandex, ozon]
+          description: Служба, которой принадлежит пункт
+        title: { type: string }
+        address: { type: string }
+        landmark:
+          type: string
+          description: Как найти вход — показывается второй строкой под адресом
+        workingHours: { type: string }
+        lat:
+          type: number
+          description: |
+            Широта. Нужна карте выбора пункта: точки расставляются
+            по координатам, а список сортируется по расстоянию до человека.
+        lon: { type: number, description: Долгота }
+        etaDays:
+          type: integer
+          minimum: 0
+          description: |
+            Через сколько дней заказ будет в пункте. 0 — отгрузка в день
+            заказа; из этого числа считается срок в корзине и оформлении.
+        default:
+          type: boolean
+          description: |
+            Пункт, выбранный заранее. Ровно один в списке: корзина обязана
+            показать адрес до того, как человек что-то выбрал.
+
+    PickupPointList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/PickupPoint" }
+
+    GeocodePlace:
+      description: |
+        Найденное место — точка отсчёта, от которой карта считает,
+        какой пункт выдачи ближе.
+      type: object
+      required: [id, label, kind, lat, lon]
+      properties:
+        id: { type: string }
+        label:
+          type: string
+          description: |
+            Готовая строка для списка подсказок: «пр. Михаила Нагибина,
+            Ростов-на-Дону». Собирается на бэкенде, фронт её не склеивает —
+            иначе порядок частей адреса разойдётся с тем, что вернёт
+            настоящий геокодер.
+        kind:
+          type: string
+          enum: [city, district, street]
+          description: |
+            Насколько точно попали. Улица точнее района, район точнее
+            города — по этому же порядку варианты и отсортированы.
+        lat: { type: number, description: Широта }
+        lon: { type: number, description: Долгота }
+
+    GeocodePlaceList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/GeocodePlace" }
+
+    DeliveryMethod:
+      type: object
+      required: [code, title, note, price, etaDays, icon]
+      properties:
+        code: { type: string, enum: [pickup, courier] }
+        title: { type: string }
+        note: { type: string }
+        price:
+          $ref: "#/components/schemas/Money"
+          description: Тариф способа доставки или фактическая стоимость в созданном заказе
+        freeFrom:
+          type: integer
+          minimum: 0
+          description: Минимальная сумма товаров для бесплатной доставки в рублях
+        etaDays: { type: integer, minimum: 0 }
+        icon:
+          type: string
+          enum: [pickup, courier]
+          description: Имя SVG-файла в src/shared/assets/icons/delivery
+
+    DeliveryMethodList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/DeliveryMethod" }
+
+    PaymentMethod:
+      type: object
+      required: [code, title, note, requiresPostpaid]
+      properties:
+        code: { type: string, enum: [card, sbp, on-delivery, invoice] }
+        title: { type: string }
+        note: { type: string }
+        requiresPostpaid:
+          type: boolean
+          description: |
+            Способ доступен, только если постоплату допускают все позиции
+            заказа (`postpaid` у каждого товара). Так «При получении»
+            гаснет, когда в заказ попал крупногабаритный или дорогой товар.
+
+    PaymentMethodList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/PaymentMethod" }
+
+    OrderRecipient:
+      type: object
+      required: [firstName, lastName, phone]
+      properties:
+        firstName: { type: string }
+        lastName: { type: string }
+        phone:
+          type: string
+          description: "Номер в формате E.164, как у контактов: +79094155359"
+
+    OrderDraft:
+      description: Что уходит на бэкенд по кнопке «Оплатить».
+      type: object
+      required: [items, delivery, payment, recipient]
+      properties:
+        items:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/CartMutation" }
+        delivery: { type: string, enum: [pickup, courier] }
+        pickupPointId:
+          type: [string, "null"]
+          description: Обязателен при самовывозе, при курьере — null
+        address:
+          type: [string, "null"]
+          description: Обязателен при курьере, при самовывозе — null
+        payment: { type: string, enum: [card, sbp, on-delivery, invoice] }
+        recipient: { $ref: "#/components/schemas/OrderRecipient" }
+        comment: { type: [string, "null"] }
+
+    OrderItem:
+      description: |
+        Позиция заказа — та же карточка каталога плюс количество. Цена
+        приходит с бэкенда зафиксированной на момент покупки, поэтому
+        совпадать с текущей ценой каталога она не обязана.
+      allOf:
+        - $ref: "#/components/schemas/ProductSummary"
+        - type: object
+          required: [quantity]
+          properties:
+            quantity: { type: integer, minimum: 1 }
+
+    OrderStatus:
+      type: string
+      enum: [created, packing, in-transit, at-pickup, delivered, cancelled]
+      description: |
+        Стадия заказа. `at-pickup` — приехал в пункт выдачи и ждёт;
+        `delivered` — получен, такие заказы уходят на страницу покупок.
+
+    OrderTrackingStep:
+      type: object
+      required: [status, title, done]
+      properties:
+        status: { $ref: "#/components/schemas/OrderStatus" }
+        title: { type: string }
+        note: { type: [string, "null"] }
+        at:
+          type: [string, "null"]
+          format: date-time
+          description: Когда шаг пройден; null — ещё впереди
+        done: { type: boolean }
+
+    OrderTracking:
+      type: object
+      required: [steps]
+      properties:
+        trackNumber:
+          type: [string, "null"]
+          description: Номер накладной перевозчика; null — пока не присвоен
+        carrier: { type: [string, "null"] }
+        steps:
+          type: array
+          description: Шаги от оформления до получения, в хронологическом порядке
+          items: { $ref: "#/components/schemas/OrderTrackingStep" }
+
+    Order:
+      type: object
+      required:
+        [
+          id,
+          number,
+          createdAt,
+          status,
+          statusLabel,
+          items,
+          totalCount,
+          totalAmount,
+          totalWeight,
+          delivery,
+          payment,
+          recipient,
+          tracking,
+        ]
+      properties:
+        id: { type: string }
+        number:
+          type: string
+          description: Человеческий номер заказа, показывается в шапке страницы
+        createdAt: { type: string, format: date-time }
+        status: { $ref: "#/components/schemas/OrderStatus" }
+        statusLabel:
+          type: string
+          description: Подпись статуса на русском — её же показывает бейдж
+        items:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/OrderItem" }
+        totalCount: { type: integer, minimum: 1 }
+        totalAmount: { $ref: "#/components/schemas/Money" }
+        totalWeight: { type: [number, "null"] }
+        delivery: { $ref: "#/components/schemas/DeliveryMethod" }
+        pickupPoint:
+          oneOf:
+            - $ref: "#/components/schemas/PickupPoint"
+            - type: "null"
+        address: { type: [string, "null"] }
+        payment: { $ref: "#/components/schemas/PaymentMethod" }
+        paid:
+          type: boolean
+          description: false — ждёт оплаты при получении
+        recipient: { $ref: "#/components/schemas/OrderRecipient" }
+        etaLabel:
+          type: [string, "null"]
+          description: |
+            Готовая подпись срока — «Доставим послезавтра». Срок
+            относительный, а не датой: страницы рисуются и на сервере,
+            и в браузере, а часовой пояс у них разный, и дата разошлась бы
+            на границе суток. null — заказ получен или отменён.
+        tracking: { $ref: "#/components/schemas/OrderTracking" }
+
+    OrderList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Order" }
+
+    UserReview:
+      description: |
+        Отзыв, оставленный пользователем. К самому отзыву добавлен товар,
+        о котором он написан: страница «Мои отзывы» показывает их вместе.
+      allOf:
+        - $ref: "#/components/schemas/ProductReview"
+        - type: object
+          required: [product]
+          properties:
+            product: { $ref: "#/components/schemas/ProductSummary" }
+
+    UserReviewList:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/UserReview" }
+
+    Profile:
+      type: object
+      required: [firstName, lastName, phone, phoneHref]
+      properties:
+        firstName: { type: string }
+        lastName: { type: string }
+        phone:
+          type: string
+          description: Отформатированный номер для показа
+        phoneHref:
+          type: string
+          description: "Номер в формате E.164 для ссылки tel:"
+        email: { type: string, format: email }

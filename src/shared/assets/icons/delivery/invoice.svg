@@ -1,0 +1,7 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Оплата по счёту</title>
+  <path d="M5.4 3.6C5.4 3 5.9 2.6 6.4 2.6H14.2L19 7.4V20.4C19 21 18.5 21.4 18 21.4H6.4C5.9 21.4 5.4 21 5.4 20.4V3.6Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M14 2.8V7.6H18.8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M8.8 12.4H12.2C13.2 12.4 14 13.1 14 14.1C14 15.1 13.2 15.8 12.2 15.8H8.8V12.4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M8.8 15.8V18.4M7.6 15.8H11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

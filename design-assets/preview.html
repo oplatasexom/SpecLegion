@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Asset preview</title>
+<style>
+  body { font: 14px "Segoe UI", system-ui, sans-serif; background: #fff; color: #264065; margin: 24px; }
+  h2 { font-size: 15px; margin: 20px 0 10px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .card { width: 200px; border: 1px solid #e3e6ec; border-radius: 12px; padding: 16px; text-align: center; }
+  .card img { display: block; margin: 0 auto 10px; height: 56px; width: auto; }
+  .lbl { font-size: 11px; color: #6b7a90; word-break: break-word; }
+  .blue { background: #307FDD; }
+</style>
+</head>
+<body>
+<h2>Иконки блока «О компании»</h2>
+<div class="row" id="icons"></div>
+<h2>Они же на синем фоне</h2>
+<div class="row" id="iconsBlue"></div>
+<script>
+  const names = ['icon-931-blueprint','icon-937-chart','icon-938-coding','icon-948-gear'];
+  const cell = (n, cls) => `<div class="card ${cls}"><img src="about/${n}.svg" alt=""><div class="lbl">${n}</div></div>`;
+  document.getElementById('icons').innerHTML = names.map(n => cell(n, '')).join('');
+  document.getElementById('iconsBlue').innerHTML = names.map(n => cell(n, 'blue')).join('');
+</script>
+</body>
+</html>

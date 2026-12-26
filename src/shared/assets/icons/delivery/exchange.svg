@@ -1,0 +1,7 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Обмен и возврат</title>
+  <path d="M20 12.4C20 16.8 16.4 20.4 12 20.4 9.3 20.4 6.9 19 5.5 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M4 11.6C4 7.2 7.6 3.6 12 3.6c2.7 0 5.1 1.4 6.5 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M18.8 3.6V7.4H15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M5.2 20.4V16.6H9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

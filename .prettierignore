@@ -1,0 +1,7 @@
+.next
+node_modules
+design-assets
+src/shared/api/generated
+package-lock.json
+*.woff2
+*.svg

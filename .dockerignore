@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+.claude
+design-assets
+coverage
+npm-debug.log*
+.env
+.env.local
+README.md

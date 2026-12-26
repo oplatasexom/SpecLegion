@@ -1,0 +1,7 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Заказ</title>
+  <path d="M12 2.8 20.4 6.8V17.2L12 21.2 3.6 17.2V6.8L12 2.8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M3.6 6.8 12 10.8 20.4 6.8" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M12 10.8V21.2" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M7.8 4.8 16.2 8.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

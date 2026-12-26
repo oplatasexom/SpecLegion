@@ -1,0 +1,251 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SpecLegion promo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400;1,8..60,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=block&subset=cyrillic" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ece6db;
+    --ink: #1b2330;
+    --muted: #5c6370;
+    --accent: #2b6cc0;
+    --rule: #d3cabc;
+    --bezel: #17191e;
+    --orange: #f2722c;
+    --navy: #264065;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    position: relative;
+  }
+  .serif { font-family: "Source Serif 4", Georgia, serif; }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+  .logo { display: block; }
+  .label {
+    font-family: "IBM Plex Mono", monospace;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #4a4f58;
+  }
+  h1 {
+    margin: 0;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-weight: 400;
+    font-variation-settings: "opsz" 60;
+    letter-spacing: -0.022em;
+    line-height: 1.02;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  h1 em { font-style: italic; color: var(--accent); letter-spacing: -0.03em; }
+  .sub { color: var(--muted); margin: 0; }
+
+  .device {
+    position: absolute;
+    background: var(--bezel);
+    border-radius: 16px;
+    padding: 9px;
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,0.05),
+      0 40px 70px -30px rgba(52, 38, 20, 0.45),
+      0 14px 28px -14px rgba(52, 38, 20, 0.3);
+  }
+  .device .screen {
+    border-radius: 7px;
+    overflow: hidden;
+    height: 100%;
+    background: #f5f6f8;
+  }
+  .screen img { display: block; width: 100%; }
+
+  .phone {
+    position: absolute;
+    background: var(--bezel);
+    border-radius: 26px;
+    padding: 6px;
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,0.06),
+      0 30px 50px -18px rgba(52, 38, 20, 0.5),
+      0 10px 20px -10px rgba(52, 38, 20, 0.3);
+  }
+  .phone .screen {
+    border-radius: 20px;
+    overflow: hidden;
+    background: #f5f6f8;
+    aspect-ratio: 390 / 800;
+  }
+
+  .order {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px 18px 14px 20px;
+    overflow: hidden;
+    box-shadow:
+      0 28px 50px -20px rgba(52, 38, 20, 0.45),
+      0 8px 18px -8px rgba(52, 38, 20, 0.25);
+  }
+  .order::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--orange);
+  }
+  .thumbs {
+    display: flex;
+    flex: none;
+    border: 1px solid #e6e9ef;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #f5f6f8;
+  }
+  .thumbs img { width: 44px; height: 44px; object-fit: contain; display: block; }
+  .thumbs img + img { border-left: 1px solid #e6e9ef; }
+  .order .t1 { display: flex; align-items: center; gap: 8px; font-weight: 600; color: var(--navy); font-size: 14px; }
+  .badge { font-weight: 500; font-size: 11px; color: #d95f1c; background: #fdeee4; padding: 2px 7px; border-radius: 5px; }
+  .order .t2 { font-size: 12px; color: #6b7a90; margin-top: 4px; white-space: nowrap; }
+  .order .t3 { font-size: 11px; color: #6b7a90; margin-top: 3px; white-space: nowrap; }
+  .order .t3 b { font-weight: 400; color: #307fdd; }
+
+  body.wide { width: 1000px; height: 601px; }
+  .wide .top { position: absolute; left: 56px; right: 56px; top: 48px; display: flex; align-items: center; justify-content: space-between; }
+  .wide .logo { height: 16px; }
+  .wide .label { font-size: 11.5px; }
+  .wide .text { position: absolute; left: 56px; top: 138px; width: 410px; }
+  .wide h1 { font-size: 56px; }
+  .wide .sub { margin-top: 26px; font-size: 16px; line-height: 1.62; max-width: 395px; }
+  .wide .specs { margin-top: 30px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: auto auto; justify-content: start; width: 360px; }
+  .wide .specs span { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: #4a4f58; padding: 9px 34px 9px 0; border-bottom: 1px solid var(--rule); }
+  .wide .device { left: 492px; top: 112px; width: 620px; height: 640px; }
+  .wide .order { left: 430px; top: 478px; }
+  .wide .phone { display: none; }
+
+  body.square { width: 1000px; height: 1000px; }
+  .square .top { position: absolute; top: 86px; left: 0; right: 0; display: flex; justify-content: center; }
+  .square .logo { height: 19px; }
+  .square .label { display: none; }
+  .square .text { position: absolute; top: 140px; left: 40px; right: 40px; text-align: center; }
+  .square h1 { font-size: 80px; white-space: nowrap; }
+  .square .sub { margin: 28px auto 0; font-size: 19px; line-height: 1.6; max-width: 730px; }
+  .square .specs { margin-top: 26px; display: flex; justify-content: center; gap: 0; }
+  .square .specs span { font-family: "IBM Plex Mono", monospace; font-size: 14px; color: #4a4f58; }
+  .square .specs span + span::before { content: "·"; color: #b0a796; margin: 0 14px; }
+  .square .device { left: 82px; top: 548px; width: 836px; height: 560px; }
+  .square .order { left: 36px; top: 800px; }
+  .square .phone { left: 770px; top: 640px; width: 172px; }
+
+  body.f43 { width: 1000px; height: 750px; }
+  .f43 .top { position: absolute; top: 58px; left: 0; right: 0; display: flex; justify-content: center; }
+  .f43 .logo { height: 16px; }
+  .f43 .label { display: none; }
+  .f43 .text { position: absolute; top: 100px; left: 64px; right: 64px; text-align: center; }
+  .f43 h1 { font-size: 56px; white-space: nowrap; }
+  .f43 .sub { margin: 20px auto 0; font-size: 16px; line-height: 1.6; max-width: 620px; }
+  .f43 .specs { margin-top: 18px; display: flex; justify-content: center; }
+  .f43 .specs span { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: #4a4f58; }
+  .f43 .specs span + span::before { content: "·"; color: #b0a796; margin: 0 12px; }
+  .f43 .device { left: 125px; top: 318px; width: 750px; height: 520px; }
+  .f43 .order { left: 70px; top: 556px; }
+  .f43 .phone { left: 774px; top: 404px; width: 150px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <img class="logo" src="assets/logo.svg" alt="СпецЛегион">
+    <div class="label" data-t="label"></div>
+  </div>
+
+  <div class="text">
+    <h1 data-t="h1"></h1>
+    <p class="sub" data-t="sub"></p>
+    <div class="specs">
+      <span>Next.js 16 / React 19</span>
+      <span>TypeScript</span>
+      <span>Tailwind CSS v4</span>
+      <span>OpenAPI + Prism</span>
+    </div>
+  </div>
+
+  <div class="device"><div class="screen"><img data-shot src="shots/home.png" alt=""></div></div>
+
+  <div class="phone"><div class="screen"><img src="shots/m-catalog.png" alt=""></div></div>
+
+  <div class="order">
+    <div class="thumbs">
+      <img src="assets/kostyum-zimniy-favorit.png" alt="">
+      <img src="assets/sapogi-zashchitnye-uteplennye.png" alt="">
+    </div>
+    <div>
+      <div class="t1">Заказ № 4417 <span class="badge">В пути</span></div>
+      <div class="t2">Костюм зимний Фаворит-1 и ещё 1</div>
+      <div class="t3">6 товаров · 47 800 ₽ · <b>Доставим завтра</b></div>
+    </div>
+  </div>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const f = q.get("f") || "wide";
+  const lang = q.get("lang") || "en";
+  document.body.className = f;
+  if (q.get("shot")) document.querySelector("[data-shot]").src = "shots/" + q.get("shot") + ".png";
+
+  const copy = {
+    en: {
+      label: "E-commerce · Next.js",
+      h1: {
+        wide: "Workwear store,<br>catalog to <em>checkout</em>.",
+        square: "Workwear store,<br>catalog to <em>checkout</em>.",
+        f43: "Workwear store, catalog to <em>checkout</em>.",
+      },
+      sub: {
+        wide: "An online store for workwear, safety boots and PPE: filtered catalog, product pages, cart, checkout and a customer account — built against an OpenAPI contract before the backend existed.",
+        square: "An online store for workwear, safety boots and PPE: filtered catalog, product pages, cart, checkout and a customer account — built against an OpenAPI contract before the backend existed.",
+        f43: "An online store for workwear, safety boots and PPE: filtered catalog, product pages, cart, checkout and a customer account — built before the backend existed.",
+      },
+    },
+    ru: {
+      label: "Интернет-магазин · Next.js",
+      h1: {
+        wide: "Магазин спецодежды:<br>от каталога до <em>заказа</em>.",
+        square: "Магазин спецодежды:<br>от каталога до <em>заказа</em>.",
+        f43: "Магазин спецодежды: от каталога до <em>заказа</em>.",
+      },
+      sub: {
+        wide: "Интернет-магазин спецодежды, спецобуви и СИЗ: каталог с фильтрами, карточки товаров, корзина, оформление и личный кабинет — по OpenAPI-контракту, ещё до появления бэкенда.",
+        square: "Интернет-магазин спецодежды, спецобуви и СИЗ: каталог с фильтрами, карточки товаров, корзина, оформление и личный кабинет — по OpenAPI-контракту, ещё до появления бэкенда.",
+        f43: "Каталог с фильтрами, карточки товаров, корзина, оформление и личный кабинет — по OpenAPI-контракту, ещё до появления бэкенда.",
+      },
+    },
+  }[lang];
+
+  document.querySelector('[data-t="label"]').textContent = copy.label;
+  document.querySelector('[data-t="h1"]').innerHTML = copy.h1[f];
+  document.querySelector('[data-t="sub"]').textContent = copy.sub[f].replace(/ — /g, " — ");
+
+  document.fonts.ready.then(() => {
+    const h = document.querySelector("h1");
+    const box = h.parentElement;
+    let size = parseFloat(getComputedStyle(h).fontSize);
+    while (h.scrollWidth > box.clientWidth && size > 20) {
+      size -= 1;
+      h.style.fontSize = size + "px";
+    }
+    document.body.dataset.ready = "1";
+  });
+</script>
+</body>
+</html>

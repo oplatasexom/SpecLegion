@@ -1,0 +1,7 @@
+<svg width="40" height="44" viewBox="0 0 40 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>Ударопрочный подносок 200 Дж (Мун 200)</title>
+  <path d="M4.4 3.7C4.4 2.9 5 2.3 5.8 2.3H34.2C35 2.3 35.6 2.9 35.6 3.7V25.6C35.6 33.4 28.9 37.8 20 41.7C11.1 37.8 4.4 33.4 4.4 25.6V3.7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M4.4 7.4H35.6" stroke="currentColor" stroke-width="1.3"/>
+  <text x="20" y="23.2" text-anchor="middle" font-size="11" font-weight="700" font-family="'IBM Plex Sans', system-ui, sans-serif" fill="currentColor">Мун</text>
+  <text x="20" y="35.2" text-anchor="middle" font-size="11" font-weight="700" font-family="'IBM Plex Sans', system-ui, sans-serif" fill="currentColor">200</text>
+</svg>
